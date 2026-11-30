@@ -12,14 +12,10 @@ on:
   # Start it by hand from the Actions tab, on any branch
   workflow_dispatch:
     inputs:
-      r_universe:
-        description: 'JASP development, with the jaspSyntax already built on the R-universe. Uncheck to install jaspSyntax from GitHub, as given below'
-        type: boolean
-        default: true
       jaspsyntax:
-        description: 'Only when r_universe is unchecked: a jaspSyntax branch or commit (master = JASP development), or a release tag (e.g. v0.99.0.2) to test with that JASP version'
+        description: 'Empty: JASP development (jaspSyntax development) on every platform, plus the current JASP release on Ubuntu. Or only one: r-universe (the current JASP release), a jaspSyntax branch or commit (JASP development with that jaspSyntax), or a release tag (e.g. v0.99.0.2: that JASP version)'
         type: string
-        default: 'master'
+        default: ''
 
 name: unit-tests
 
@@ -29,7 +25,8 @@ jobs:
     uses: jasp-stats/jasp-actions/.github/workflows/unittests.yml@master
     with:
       needs_JAGS: false
-      # Empty unless the run was started by hand: the reusable workflow then uses JASP development and the R-universe
-      r_universe: ${{ format('{0}', inputs.r_universe) }}
+      # JASP development with jaspSyntax development on macOS, Windows and Ubuntu, and once the
+      # current JASP release (the jaspSyntax of the R-universe) on ubuntu-latest
+      jasp_release_job: true
+      # Empty unless a run started by hand names one
       jaspsyntax: ${{ inputs.jaspsyntax }}
-
