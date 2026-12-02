@@ -6,6 +6,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Language: zh_Hant\n"
 "X-Qt-Contexts: true\n"
+"PO-Revision-Date: 2026-12-02 04:15+0000\n"
+"Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
+"projects/jasp/jaspdescriptives-qml/zh_Hant/>\n"
+"Language: zh_Hant\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 msgctxt "Description|"
 msgid "Descriptives"
@@ -3684,7 +3690,6 @@ msgstr ""
 "描述統計可讓使用者取得基本描述統計量、直方圖與密度圖、相關圖、箱形圖，以及次"
 "數分配表。"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "References"
 msgstr "參照"
@@ -3693,7 +3698,6 @@ msgctxt "Descriptives|"
 msgid "R Packages"
 msgstr "R 程式套件"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Input"
 msgstr "輸入"
@@ -3714,7 +3718,6 @@ msgctxt "Descriptives|"
 msgid "Can be split by a categorical variable such as experimental condition."
 msgstr "可依類別變項進行分組，例如依實驗條件分組。"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Transpose descriptives table"
 msgstr "將描述性統計表「行列轉置」"
@@ -3806,7 +3809,6 @@ msgctxt "Descriptives|"
 msgid "9"
 msgstr ""
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Quartiles"
 msgstr "四分位數"
@@ -3868,7 +3870,6 @@ msgstr ""
 "圖」→「顯示密度」）。若連續變項出現多峰分布的註記，建議將資料視覺化，以檢查是"
 "否確實存在多峰現象。"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Median"
 msgstr "中位數"
@@ -3916,7 +3917,6 @@ msgstr ""
 "資料點的調和平均數；僅適用於嚴格為正值的變項。計算方式為資料點個數除以各資料"
 "點倒數之總和。"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Distribution"
 msgstr "分配"
@@ -4054,7 +4054,6 @@ msgctxt "Descriptives|"
 msgid "Confidence interval for the arithmetic mean"
 msgstr "算術平均數的信賴區間"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Width"
 msgstr "寬度"
@@ -4063,7 +4062,6 @@ msgctxt "Descriptives|"
 msgid "width of the confidence interval."
 msgstr "信賴區間寬度。"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Method"
 msgstr "方法"
@@ -4265,7 +4263,6 @@ msgctxt "Descriptives|"
 msgid "Manual"
 msgstr "自訂"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Number of bins"
 msgstr "組數 (條數)"
@@ -4310,7 +4307,6 @@ msgctxt "Descriptives|"
 msgid "Q-Q plots"
 msgstr "常態 Q-Q 圖"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Confidence interval"
 msgstr "信賴區間"
@@ -4457,7 +4453,6 @@ msgctxt "Descriptives|"
 msgid "Adjustable font size for vertical axis"
 msgstr "可調整垂直軸的字型大小"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Normal"
 msgstr "常態"
@@ -4525,17 +4520,14 @@ msgctxt "Descriptives|"
 msgid "Graph above scatter plot"
 msgstr "在散布圖上方繪製圖形"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Density"
 msgstr "密度"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Histogram"
 msgstr "直方圖"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "None"
 msgstr "不顯示統計圖"
@@ -4548,12 +4540,10 @@ msgctxt "Descriptives|"
 msgid "Add regression line"
 msgstr "新增迴歸線"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Linear"
 msgstr "直線"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Smooth"
 msgstr "平滑線"
@@ -4562,7 +4552,6 @@ msgctxt "Descriptives|"
 msgid "Show confidence interval"
 msgstr "顯示信賴區間"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Show legend"
 msgstr "顯示圖例"
@@ -4621,7 +4610,6 @@ msgid ""
 "used to distinguish overlapping data."
 msgstr "重疊：長條彼此重疊，通常使用透明度來區分重疊的資料。"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Dodge"
 msgstr "並排"
@@ -4640,7 +4628,6 @@ msgctxt "Descriptives|"
 msgid "Counts"
 msgstr "次數"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Proportions"
 msgstr "比例"
@@ -4655,7 +4642,6 @@ msgid ""
 "each category on the x-axis)."
 msgstr "顯示次數、比例或條件比例（以 x 軸上的各類別為條件）。"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Transparency"
 msgstr "透明度"
@@ -4684,7 +4670,6 @@ msgctxt "Descriptives|"
 msgid "For scale variables"
 msgstr "針對尺度變數"
 
-#, fuzzy
 msgctxt "Descriptives|"
 msgid "Mean"
 msgstr "平均數"
@@ -4780,6 +4765,12 @@ msgid ""
 "observations are modeled as equally spaced steps; no rows are added for gaps "
 "in Time."
 msgstr ""
+"選填。完整的數值會依數值大小由小至大排序觀察值，不論其間是否有間隔。完整且無"
+"歧異的日期與時間會依時間先後排序觀察值。日期請使用「YYYY-MM-DD」，含時間的日"
+"期請使用「YYYY-MM-DD HH:MM:SS」；秒可省略。所有變數會保持對齊，試算表的列順序"
+"維持不變。數值相同者會保留試算表的列順序。若有任何數值缺失或無法解讀，或日期"
+"具歧異，則整個分析將忽略「時間」並顯示警告。將「時間」留空以使用試算表的列順"
+"序。相鄰觀察值會建模為等距的步驟；不會為「時間」中的間隔新增列。"
 
 msgctxt "DescriptivesTimeSeriesForm|"
 msgid ""
@@ -4791,10 +4782,15 @@ msgid ""
 "cutoff. Time or date filtering requires a usable Time variable; otherwise, "
 "select Row number or disable filtering."
 msgstr ""
+"選取一段含頭尾的觀察值範圍進行分析。列號指的是原始試算表的列，即使「時間」改"
+"變了分析順序亦然。時間索引會篩選數值型的「時間」值，包含負值與小數。日期篩選"
+"則會解讀日期與時間。日期篩選使用 UTC。僅含日期的結束值會包含當日整天；含時間"
+"的結束值則以該確切時點為截止。使用時間或日期篩選需要有可用的「時間」變數；否"
+"則請選取列號或停用篩選。"
 
 msgctxt "DescriptivesTimeSeriesForm|"
 msgid "Use the longest complete segment"
-msgstr ""
+msgstr "使用最長完整區段"
 
 msgctxt "DescriptivesTimeSeriesForm|"
 msgid ""
@@ -4806,11 +4802,15 @@ msgid ""
 "used and any effect on time spacing. The original data and saved values are "
 "unchanged."
 msgstr ""
+"僅適用於此計算。完全排除法會移除缺失的觀察值，並將剩餘觀察值視為連續的時間步"
+"驟，忽略任何內部間隔。「使用最長完整區段」會選取最長且不含缺失值的連續區段，"
+"若長度相同則採用最早出現的區段。當有觀察值被略過時，會以註記說明所使用的觀察"
+"值及對時間間距的任何影響。原始資料與已儲存的值維持不變。"
 
 msgctxt "DescriptivesTimeSeriesForm|"
 msgid "Exclude cases listwise"
-msgstr ""
+msgstr "完全排除個案"
 
 msgctxt "DescriptivesTimeSeriesForm|"
 msgid "Missing values"
-msgstr ""
+msgstr "缺失值"
