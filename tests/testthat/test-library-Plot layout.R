@@ -1,12 +1,12 @@
 context("Library: Plot layout")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in inst/examples/.
 
 test_that("jaspPlotBuilder results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Plot layout.jasp")
+  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Plot layout.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDescriptives::jaspPlotBuilder(
           data = NULL,
