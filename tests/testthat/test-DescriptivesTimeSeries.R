@@ -15,7 +15,7 @@ options$lagPlot <- TRUE
 options$acf <- TRUE
 options$pacf <- TRUE
 set.seed(1)
-results <- jaspTools::runAnalysis("DescriptivesTimeSeries", "JASP Webpage Visits.csv", options)
+results <- jaspTools::runAnalysis("DescriptivesTimeSeries", testthat::test_path("JASP Webpage Visits.csv"), options)
 
 
 test_that("Autocorrelation Function plot matches", {
