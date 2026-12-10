@@ -105,19 +105,31 @@ DescriptivesTimeSeriesInternal <- function(jaspResults, dataset, options) {
 
   breaks <- jaspGraphs::getPrettyAxisBreaks(c(dat$y, dat$yLag))
 
+  lagPlot$plotObject <- jaspGraphs::createJaspPlotRecipe(
+    fun = .tsDrawLagPlot,
+    args = list(x = dat$yLag, y = dat$y, xName = xName, yName = yName,
+                breaks = breaks, addSmooth = options$lagPlotRegressionLine,
+                addSmoothCI = options$lagPlotRegressionCi, smoothCIValue = options$lagPlotRegressionCiLevel,
+                forceLinearSmooth = options$lagPlotRegressionType == "linear")
+  )
+
+  return()
+}
+
+.tsDrawLagPlot <- function(x, y, xName, yName, breaks, addSmooth, addSmoothCI, smoothCIValue, forceLinearSmooth) {
   p <- jaspGraphs::JASPScatterPlot(
-    dat$yLag, dat$y,
+    x, y,
     xName = xName,
     yName = yName,
-    addSmooth = options$lagPlotRegressionLine,
-    addSmoothCI = options$lagPlotRegressionCi,
-    smoothCIValue = options$lagPlotRegressionCiLevel,
-    forceLinearSmooth = options$lagPlotRegressionType == "linear",
+    addSmooth = addSmooth,
+    addSmoothCI = addSmoothCI,
+    smoothCIValue = smoothCIValue,
+    forceLinearSmooth = forceLinearSmooth,
     plotAbove = "none", plotRight = "none"
   )
 
   # make sure the y-axis and the x-axis have the same breaks
-  p$subplots$mainPlot <- p$subplots$mainPlot +
+  p$subplots$mainPlot +
     ggplot2::scale_x_continuous(breaks = breaks, limits = range(breaks)) +
     ggplot2::scale_y_continuous(breaks = breaks, limits = range(breaks)) +
     jaspGraphs::geom_rangeframe() +
@@ -126,10 +138,6 @@ DescriptivesTimeSeriesInternal <- function(jaspResults, dataset, options) {
       axis.title.x = ggtext::element_markdown(),
       axis.title.y = ggtext::element_markdown()
     )
-
-  lagPlot$plotObject <- p$subplots$mainPlot
-
-  return()
 }
 
 .tsACFDescriptives <- function(jaspResults, dataset, options, ready, position, dependencies) {

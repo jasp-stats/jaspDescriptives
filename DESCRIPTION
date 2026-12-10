@@ -20,12 +20,14 @@ Imports:
   ggrain,
   ggh4x,
   ggpp,
+  ggsci,
   ggtext,
   dplyr,
   tidyplots,
   ggpubr,
   forcats,
-  patchwork
+  patchwork,
+  withr
 Remotes:
   jasp-stats/jaspBase,
   jasp-stats/jaspGraphs,
