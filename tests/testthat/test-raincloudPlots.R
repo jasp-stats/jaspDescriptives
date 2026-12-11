@@ -156,7 +156,6 @@ test_that("plot with both factors, no box, means, meanLines, and, bootstrapped c
   options$dependentVariables.types <- "scale"
   options$heightPlot <- 550
   options$mean <- TRUE
-  options$meanCiAssumption <- TRUE
   options$meanCiBootstrapSamples <- 1001
   options$meanCiMethod <- "bootstrap"
   options$meanCiWidth <- 0.99
@@ -169,8 +168,6 @@ test_that("plot with both factors, no box, means, meanLines, and, bootstrapped c
   options$primaryFactor.types <- "nominal"
   options$secondaryFactor <- "island"
   options$secondaryFactor.types <- "nominal"
-  options$seed <- 42
-  options$setSeed <- TRUE
   options$showBox <- TRUE
   options$table <- TRUE
   options$tableBoxStatistics <- FALSE
@@ -216,8 +213,6 @@ test_that("table results match for a plot with both factors, no box, means, mean
   options$primaryFactor.types <- "nominal"
   options$secondaryFactor <- "island"
   options$secondaryFactor.types <- "nominal"
-  options$seed <- 42
-  options$setSeed <- TRUE
   options$showBox <- TRUE
   options$table <- TRUE
   options$tableBoxStatistics <- FALSE
@@ -503,7 +498,6 @@ test_that("plot with custom cloud color matches", {
   options$dependentVariables.types <- "scale"
   options$heightPlot <- 550
   options$mean <- TRUE
-  options$meanCiAssumption <- FALSE
   options$meanCiWidth <- 0.99
   options$meanInterval <- TRUE
   options$meanIntervalOption <- "ci"
@@ -512,8 +506,6 @@ test_that("plot with custom cloud color matches", {
   options$pointOpacity <- 0.25
   options$primaryFactor <- "island"
   options$primaryFactor.types <- "nominal"
-  options$seed <- 42
-  options$setSeed <- TRUE
   options$showBox <- TRUE
   options$table <- TRUE
   options$tableBoxStatistics <- FALSE
