@@ -1,0 +1,97 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "left": "  -3",
+      "right": "0",
+      "sep": "|"
+    },
+    {
+      "left": "  -2",
+      "right": "",
+      "sep": "|"
+    },
+    {
+      "left": "  -2",
+      "right": "",
+      "sep": "|"
+    },
+    {
+      "left": "  -1",
+      "right": "66",
+      "sep": "|"
+    },
+    {
+      "left": "  -1",
+      "right": "444100",
+      "sep": "|"
+    },
+    {
+      "left": "  -0",
+      "right": "988777665",
+      "sep": "|"
+    },
+    {
+      "left": "  -0",
+      "right": "444443221111",
+      "sep": "|"
+    },
+    {
+      "left": "   0",
+      "right": "4",
+      "sep": "|"
+    },
+    {
+      "left": "   0",
+      "right": "5556689",
+      "sep": "|"
+    },
+    {
+      "left": "   1",
+      "right": "04",
+      "sep": "|"
+    },
+    {
+      "left": "   1",
+      "right": "9",
+      "sep": "|"
+    },
+    {
+      "left": "   2",
+      "right": "2",
+      "sep": "|"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The decimal point is at the |"
+    }
+  ],
+  "name": "stemAndLeaf_contNormal_stem_and_leaf_contNormal_1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "left",
+        "title": "Stem",
+        "type": "integer"
+      },
+      {
+        "name": "sep",
+        "title": "",
+        "type": "separator"
+      },
+      {
+        "name": "right",
+        "title": "Leaf",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "1"
+}

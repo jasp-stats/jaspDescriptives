@@ -21,12 +21,9 @@ test_that("Descriptives (analysis 1) results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-1_correlation-plot")
 
-  table <- results[["results"]][["stats"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("sf:4;dp:3", "number", 99.4872, 47.8322528169014, "sf:4;dp:3",
-     "number", 2.9487, 0, 26.9354034869391, 142, "dino_y", "sf:4;dp:3",
-     "number", 98.2051, 54.2632732394366, "sf:4;dp:3", "number",
-     22.3077, 0, 16.7651420391168, 142, "dino_x"))
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-stats")
 
 })
 
@@ -50,10 +47,9 @@ test_that("Descriptives (analysis 2) results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-2_figure-1_correlation-plot")
 
-  table <- results[["results"]][["stats"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(47.8308231553028, 0, 26.9357266899188, 142, "bullseye_y", 54.2687300223239,
-     0, 16.7692394933869, 142, "bullseye_x"))
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-stats")
 
 })
 

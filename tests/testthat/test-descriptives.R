@@ -54,7 +54,7 @@ test_that("Main table results match", {
 })
 
 # test confidence intervals only
-test_that("Descriptive Statistics table results match", {
+test_that("Descriptive statistics using normal and bootstrap intervals match", {
   options <- jaspTools::analysisOptions("Descriptives")
   options$variables <- "contNormal"
   options$variables.types <- "scale"
@@ -72,15 +72,12 @@ test_that("Descriptive Statistics table results match", {
   options$paretoAddCountVariable <- ""
   set.seed(1)
   results <- jaspTools::runAnalysis("Descriptives", "test.csv", options)
-  table <- results[["results"]][["stats"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.18874858754, -0.396193843016565, 0.018696667936565, 0.85540032415947,
-                                      1.25370926811298, 1.05841360919316, "contNormal", 1.1202393681253,
-                                      0.731710139291533, 1.57178703249867))
+  table <- results[["results"]][["stats"]]
+  jaspTools::expect_snapshot_table(table, "descriptive-statistics-using-normal-and-bootstrap-intervals")
 })
 
 # test confidence intervals only
-test_that("Descriptive Statistics table results match", {
+test_that("Descriptive statistics using t-test intervals match", {
   options <- jaspTools::analysisOptions("Descriptives")
   options$variables <- c("contNormal", "contGamma")
   options$variables.types <- c("scale", "scale")
@@ -94,11 +91,9 @@ test_that("Descriptive Statistics table results match", {
   options$paretoAddCountVariable <- ""
   set.seed(1)
   results <- jaspTools::runAnalysis("Descriptives", "test.csv", options)
-  table <- results[["results"]][["stats"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.18874858754, -0.398760810055083, 0.0212636349750834, 1.05841360919316,
-                                      "contNormal", 2.03296079621, 1.72889718286736, 2.33702440955264,
-                                      1.53241112621044, "contGamma"))
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "descriptive-statistics-using-t-test-intervals")
 
   # compare against stats::t.test directly since these should be identical
   options <- jaspTools::analysisOptions("Descriptives")
@@ -132,15 +127,13 @@ test_that("Association matrices match", {
   options$correlation <- TRUE
   options$paretoAddCountVariable <- ""
   results <- jaspTools::runAnalysis("Descriptives", "test.csv", options)
-  table <- results[["results"]][["associationMatrix"]][["collection"]][["associationMatrix_Correlation"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("contNormal", -0.0592003859505643, 1, "", "contGamma", 1, -0.0592003859505643,
-                                      "", "debMiss1", "", "", 1))
+  snapshotTableNode <- results[["results"]][["associationMatrix"]][["collection"]][["associationMatrix_Correlation"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "association-matrices-association-matrix-correlation")
 
-  table <- results[["results"]][["associationMatrix"]][["collection"]][["associationMatrix_Covariance"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("contNormal", -0.0960185736017089, 1.1202393681253, "", "contGamma",
-                                      2.34828385973354, -0.0960185736017089, "", "debMiss1", "", "", ""))
+  snapshotTableNode <- results[["results"]][["associationMatrix"]][["collection"]][["associationMatrix_Covariance"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "association-matrices-association-matrix-covariance")
 })
 
 test_that("Frequencies table matches", {
@@ -152,16 +145,8 @@ test_that("Frequencies table matches", {
   options$frequencyTables <- TRUE
   options$paretoAddCountVariable <- ""
   results <- jaspTools::runAnalysis("Descriptives", "test.csv", options)
-  table <- results[["results"]][["tables"]][["collection"]][["tables_facGender"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-  list("TRUE", 44.8275862068966, 26, "f", 44.8275862068966, 44.8275862068966,
-			 0, "FALSE", 100, 32, "m", 55.1724137931034, 55.1724137931034,
-			 0, "FALSE", "", 0, "Missing", 0, "", "", "FALSE", "", 58, "Total",
-			 100, "", "", "TRUE", 57.1428571428571, 24, "f", 57.1428571428571,
-			 57.1428571428571, 1, "FALSE", 100, 18, "m", 42.8571428571428,
-			 42.8571428571428, 1, "FALSE", "", 0, "Missing", 0, "", "", "FALSE",
-			 "", 42, "Total", 100, "", "")
-  )
+  table <- results[["results"]][["tables"]][["collection"]][["tables_facGender"]]
+  jaspTools::expect_snapshot_table(table, "frequencies")
 })
 
 test_that("Frequencies table matches with missing values", {
@@ -176,15 +161,9 @@ test_that("Frequencies table matches with missing values", {
   options$frequencyTables <- TRUE
   options$paretoAddCountVariable <- ""
   results <- jaspTools::runAnalysis("Descriptives", data, options)
-  table <- results[["results"]][["tables"]][["collection"]][["tables_x"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-  list("TRUE", 60, 3, 1, 20, 60, 1, "FALSE", 100, 2, 2, 13.3333333333333,
-			 40, 1, "FALSE", "", 10, "Missing", 66.6666666666667, "", "",
-			 "FALSE", "", 15, "Total", 100, "", "", "TRUE", 46.6666666666667,
-			 7, 1, 46.6666666666667, 46.6666666666667, 2, "FALSE", 100, 8,
-			 2, 53.3333333333333, 53.3333333333333, 2, "FALSE", "", 0, "Missing",
-			 0, "", "", "FALSE", "", 15, "Total", 100, "", "")
-  )
+  snapshotTableNode <- results[["results"]][["tables"]][["collection"]][["tables_x"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "frequencies-table-matches-with-missing-values")
 })
 
 test_that("Distribution plot matches", {
@@ -441,35 +420,20 @@ test_that("Stem and leaf tables match", {
   options$stemAndLeafScale <- 1.2
   options$paretoAddCountVariable <- ""
   results <- jaspTools::runAnalysis("Descriptives", "test.csv", options)
-  table <- results[["results"]][["stemAndLeaf"]][["collection"]][["stemAndLeaf_stem_and_leaf_contNormal"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table,
-    list(-3, 0, "|", -2, 320, "|", -1, 66644444431000, "|", 0, 9.99988888877778e+41,
-         "|", 0, 1.12223333334445e+27, "|", 1, 1469, "|", 2, 27, "|",
-         3, 4, "|"),
-    label = "stem and life without split"
-  )
+  snapshotTableNode <- results[["results"]][["stemAndLeaf"]][["collection"]][["stemAndLeaf_stem_and_leaf_contNormal"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "stem-and-life-without-split")
 
   options$splitBy <- "contBinom"
   options$splitBy.types <- "nominal"
   results <- jaspTools::runAnalysis("Descriptives", "test.csv", options)
-  table0 <- results[["results"]][["stemAndLeaf"]][["collection"]][["stemAndLeaf_contNormal"]][["collection"]][["stemAndLeaf_contNormal_stem_and_leaf_contNormal_0"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table0,
-    list(-2, 320, "|", -1, 6, "|", -1, 44430, "|", 0, 99988887777766672,
-         "|", 0, 4441, "|", 0, 11222333333444, "|", 0, 555668, "|", 1,
-         1, "|", 1, 6, "|", 2, "", "|", 2, 7, "|", 3, 4, "|"),
-    label = "stem and life with split - 0"
-  )
+  snapshotTableNode <- results[["results"]][["stemAndLeaf"]][["collection"]][["stemAndLeaf_contNormal"]][["collection"]][["stemAndLeaf_contNormal_stem_and_leaf_contNormal_0"]]
+  table0 <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "stem-and-life-with-split-0")
 
-  table1 <- results[["results"]][["stemAndLeaf"]][["collection"]][["stemAndLeaf_contNormal"]][["collection"]][["stemAndLeaf_contNormal_stem_and_leaf_contNormal_1"]][["data"]]
-  jaspTools::expect_equal_tables(
-    table1,
-    list(-3, 0, "|", -2, "", "|", -2, "", "|", -1, 66, "|", -1, 444100,
-         "|", 0, 988777665, "|", 0, 444443221111, "|", 0, 4, "|", 0,
-         5556689, "|", 1, 4, "|", 1, 9, "|", 2, 2, "|"),
-    label = "stem and life with split - 1"
-  )
+  snapshotTableNode <- results[["results"]][["stemAndLeaf"]][["collection"]][["stemAndLeaf_contNormal"]][["collection"]][["stemAndLeaf_contNormal_stem_and_leaf_contNormal_1"]]
+  table1 <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "stem-and-life-with-split-1")
 
 })
 
@@ -566,40 +530,19 @@ test_that("minimum and maximum return correctly show labels (not values) for ord
 
 
   results <- jaspTools::runAnalysis("Descriptives", df, options)
-  table <- results[["results"]][["stats"]][["data"]]
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
 
-  jaspTools::expect_equal_tables(
-    table,
-    list("string", "e", "string", "a", 0, 5, "ord", "string", "a", "string",
-         "b", "string", "c", "string", "d", "string", "a", "string",
-         "a", "string", "a", "string", "a", "string", "b", "string",
-         "d", "sf:4;dp:3", "number", 0.944, 0.4596, "sf:4;dp:3", "number",
-         -0.045, 0, 0.46479382526019, 5, "con", "sf:4;dp:3", "number",
-         -0.0218, "sf:4;dp:3", "number", 0.35, "sf:4;dp:3", "number",
-         0.6848, "sf:4;dp:3", "number", 0.8456, "sf:4;dp:3", "number",
-         -0.04268, "sf:4;dp:3", "number", -0.0392, "sf:4;dp:3", "number",
-         -0.03572, "sf:4;dp:3", "number", -0.016, "sf:4;dp:3", "number",
-         0.594, "sf:4;dp:3", "number", 0.821)
-  )
+  jaspTools::expect_snapshot_table(snapshotTableNode, "minimum-and-maximum-return-correctly-show-labels-not-values-for-ordinals-stats")
 
   # change the order of the ordinal, this changes the minimum, maximum, and quantiles
   levels(df$ord) <- levels(df$ord)[c(2, 5, 1, 4, 3)]
 
   results <- jaspTools::runAnalysis(dataset = df, options = options)
-  table <- results[["results"]][["stats"]][["data"]]
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
 
-  jaspTools::expect_equal_tables(
-    table,
-    list("string", "c", "string", "b", 0, 5, "ord", "string", "b", "string",
-         "e", "string", "a", "string", "d", "string", "b", "string",
-         "b", "string", "b", "string", "b", "string", "e", "string",
-         "d", "sf:4;dp:3", "number", 0.944, 0.4596, "sf:4;dp:3", "number",
-         -0.045, 0, 0.46479382526019, 5, "con", "sf:4;dp:3", "number",
-         -0.0218, "sf:4;dp:3", "number", 0.35, "sf:4;dp:3", "number",
-         0.6848, "sf:4;dp:3", "number", 0.8456, "sf:4;dp:3", "number",
-         -0.04268, "sf:4;dp:3", "number", -0.0392, "sf:4;dp:3", "number",
-         -0.03572, "sf:4;dp:3", "number", -0.016, "sf:4;dp:3", "number",
-         0.594, "sf:4;dp:3", "number", 0.821))
+  jaspTools::expect_snapshot_table(snapshotTableNode, "minimum-and-maximum-return-correctly-show-labels-not-values-for-ordinals-stats-2")
 
 })
 
