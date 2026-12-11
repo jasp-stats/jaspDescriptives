@@ -1,21 +1,13 @@
 context("Descriptives Time Series")
 
-qmlFile <- if (isTRUE(as.logical(Sys.getenv("CI", "false")))) {
-  system.file("qml", "common", "DescriptivesTimeSeriesForm.qml", package = "jaspDescriptives")
-} else if (endsWith(getwd(), "testthat")) {
-  "../../inst/qml/common/DescriptivesTimeSeriesForm.qml"
-} else {
-  "inst/qml/common/DescriptivesTimeSeriesForm.qml"
-}
-
-options <- jaspTools:::readQML(qmlFile)
+options <- jaspTools::analysisOptions("DescriptivesTimeSeries")
 options$dependent <- "visits"
 options$time <- "date"
 options$lagPlot <- TRUE
 options$acf <- TRUE
 options$pacf <- TRUE
 set.seed(1)
-results <- jaspTools::runAnalysis("DescriptivesTimeSeries", "JASP Webpage Visits.csv", options)
+results <- jaspTools::runAnalysis("DescriptivesTimeSeries", testthat::test_path("JASP Webpage Visits.csv"), options)
 
 
 test_that("Autocorrelation Function plot matches", {

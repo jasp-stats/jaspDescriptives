@@ -333,6 +333,12 @@ test_that("plot with secondary factor, discrete covariate, and means matches", {
 
 
 
+raincloudCustomization <- function(sides, lower = rep(0, length(sides)), upper = rep(0, length(sides))) {
+  rows <- paste("Row", seq_along(sides) - 1L)
+  values <- list(sides, lower, upper, rep("#00A9E6", length(sides)))
+  lapply(seq_along(values), function(i) list(levels = rows, name = paste("data", i), values = values[[i]]))
+}
+
 # 6: ID over time ----
 test_that("plot for ID over time matches", {
   options <- jaspTools::analysisOptions("raincloudPlots")
@@ -346,12 +352,7 @@ test_that("plot for ID over time matches", {
   options$colorPalette <- "sportsTeamsNBA"
   options$covariatePalette <- "viridis"
   options$customSides <- TRUE
-  options$customizationTable <- list(
-    list(levels = "", name = "", values = c("L","L", "L", "R", "R", "R")),
-    list(levels = "", name = "", values = 0),
-    list(levels = "", name = "", values = 0),
-    list(levels = list(""), name = "", values = list("#00A9E6"))
-  )
+  options$customizationTable <- raincloudCustomization(c("L", "L", "L", "R", "R", "R"))
   options$dependentVariables <- "sepalWidth"
   options$dependentVariables.types <- "scale"
   options$heightPlot <- 500
@@ -397,12 +398,9 @@ test_that("plot with custom mean interval matches", {
   options$boxWidth <- 0.1
   options$colorPalette <- "colorblind"
   options$covariatePalette <- "viridis"
-  options$customizationTable <- list(
-    list(levels = "", name = "", values = "R"),
-    list(levels = "", name = "", values = c(2.6, 2.9, 3, 2.53, 3.33, 2.44)),
-    list(levels = "", name = "", values = c(2.85, 3.07, 3.45, 2.91, 3.86, 2.66)),
-    list(levels = list(""), name = "", values = list("#00A9E6"))
-  )
+  lower <- c(2.6, 2.9, 3, 2.53, 3.33, 2.44)
+  upper <- c(2.85, 3.07, 3.45, 2.91, 3.86, 2.66)
+  options$customizationTable <- raincloudCustomization(rep("R", 6L), lower, upper)
   options$dependentVariables <- "sepalWidth"
   options$dependentVariables.types <- "scale"
   options$heightPlot <- 550
@@ -426,6 +424,9 @@ test_that("plot with custom mean interval matches", {
   results <- jaspTools::runAnalysis("raincloudPlots", "irisFertilizer.csv", options)
   plotName <- results[["results"]][["containerRaincloudPlots"]][["collection"]][["containerRaincloudPlots_sepalWidth"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  meanIntervals <- ggplot2::ggplot_build(testPlot)$data[[7L]]
+  expect_equal(meanIntervals$ymin, lower)
+  expect_equal(meanIntervals$ymax, upper)
   jaspTools::expect_equal_plots(testPlot, "custom-mean-interval")
 })
 
@@ -444,12 +445,7 @@ test_that("plot with flanking clouds and vioSmoothing matches", {
   options$colorPalette <- "colorblind"
   options$covariatePalette <- "viridis"
   options$customSides <- TRUE
-  options$customizationTable <- list(
-    list(levels = "", name = "", values = c("L","L", "R", "R")),
-    list(levels = "", name = "", values = 0),
-    list(levels = "", name = "", values = 0),
-    list(levels = list(""), name = "", values = list("#00A9E6"))
-  )
+  options$customizationTable <- raincloudCustomization(c("L", "L", "R", "R"))
   options$dependentVariables <- "sepalWidth"
   options$dependentVariables.types <- "scale"
   options$heightPlot <- 550

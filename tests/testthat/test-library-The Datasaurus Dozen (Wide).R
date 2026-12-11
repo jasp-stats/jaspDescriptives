@@ -6,7 +6,7 @@ context("Library: The Datasaurus Dozen (Wide)")
 test_that("Descriptives (analysis 1) results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "The Datasaurus Dozen (Wide).jasp")
+  jaspFile <- libraryExamplePath("The Datasaurus Dozen (Wide).jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDescriptives::Descriptives(
           data = NULL,
@@ -33,7 +33,7 @@ test_that("Descriptives (analysis 1) results match", {
 test_that("Descriptives (analysis 2) results match", {
 
   # Run the R syntax of analysis 2 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "The Datasaurus Dozen (Wide).jasp")
+  jaspFile <- libraryExamplePath("The Datasaurus Dozen (Wide).jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDescriptives::Descriptives(
           data = NULL,
