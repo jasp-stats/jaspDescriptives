@@ -1,14 +1,6 @@
 context("Descriptives Time Series")
 
-qmlFile <- if (isTRUE(as.logical(Sys.getenv("CI", "false")))) {
-  system.file("qml", "common", "DescriptivesTimeSeriesForm.qml", package = "jaspDescriptives")
-} else if (endsWith(getwd(), "testthat")) {
-  "../../inst/qml/common/DescriptivesTimeSeriesForm.qml"
-} else {
-  "inst/qml/common/DescriptivesTimeSeriesForm.qml"
-}
-
-options <- jaspTools:::readQML(qmlFile)
+options <- jaspTools::analysisOptions("DescriptivesTimeSeries")
 options$dependent <- "visits"
 options$time <- "date"
 options$lagPlot <- TRUE
