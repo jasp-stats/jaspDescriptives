@@ -34,6 +34,7 @@
 #' @param relativeHeight, Relative heights of columns or widths of rows when combining column and row layouts
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 jaspPlotBuilder <- function(
           data = NULL,
           version = "1",
