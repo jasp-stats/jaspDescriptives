@@ -5134,9 +5134,10 @@ msgstr ""
 "voorbeeldsbestand in JASP laat zien hoe beschrijvende statistieken worden "
 "gebruikt. <br><br> <i>Dataset bijgesloten in R.</i>"
 
+#, fuzzy
 msgctxt "DataLibrary|"
 msgid "Boxplot"
-msgstr ""
+msgstr "Boxplot"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -5152,9 +5153,10 @@ msgstr ""
 "laat zien hoe u de Plot Builder-module gebruikt om boxplots met p-waarden te "
 "maken."
 
+#, fuzzy
 msgctxt "DataLibrary|"
 msgid "Plot layout"
-msgstr ""
+msgstr "Figuurindeling"
 
 msgctxt "DataLibrary|"
 msgid ""

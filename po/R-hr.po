@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.15.0\n"
-"POT-Creation-Date: 2026-11-07 03:18\n"
+"POT-Creation-Date: 2026-12-12 03:22\n"
 "PO-Revision-Date: 2021-10-30 19:47+0000\n"
 "Last-Translator: Igor Dobrača <igor.dobraca@gmail.com>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/jasp/"
@@ -283,13 +283,6 @@ msgstr ""
 "je %2$s."
 
 msgid ""
-"More than one mode exists. For nominal and ordinal data, the first mode is "
-"reported. For continuous data, the mode with the highest density estimate is "
-"reported but multiple modes may exist. We recommend visualizing the data to "
-"check for multimodality."
-msgstr ""
-
-msgid ""
 "Geometric and harmonic means are defined only for strictly positive "
 "variables, but the data contain some non-positive values."
 msgstr ""
@@ -297,6 +290,22 @@ msgstr ""
 msgid ""
 "For ordinal variables, quantile type 3 was used because the selected type is "
 "not supported."
+msgstr ""
+
+msgid "Multiple modes were detected in %s."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"For nominal and ordinal data, only the first of the tied modes is reported."
+msgstr "Postoji više od jedne mod vrijednosti, a prikazana je samo prva"
+
+msgid ""
+"For scale data, the mode corresponding to the highest estimated density is "
+"reported."
+msgstr ""
+
+msgid "We recommend visualizing the data to check for multimodality."
 msgstr ""
 
 msgid "Total"
@@ -696,6 +705,3 @@ msgstr[2] "Decimalna točka je %s znamenki lijevo od |"
 
 #~ msgid "Not all values are available for <i>Nominal Text</i> variables"
 #~ msgstr "Nisu sve vrijednosti dostupne za <i>nominalne</i> varijable"
-
-#~ msgid "More than one mode exists, only the first is reported"
-#~ msgstr "Postoji više od jedne mod vrijednosti, a prikazana je samo prva"

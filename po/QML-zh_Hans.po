@@ -4776,9 +4776,10 @@ msgstr ""
 "十名患者在服用两种“催眠药物”（即安眠药）后每人额外睡眠的小时数。 <br><br> 示"
 "例 JASP 文件演示了描述性统计的使用。<br><br> <i>数据来源于 R 软件</i>"
 
+#, fuzzy
 msgctxt "DataLibrary|"
 msgid "Boxplot"
-msgstr ""
+msgstr "箱线图"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -4792,9 +4793,10 @@ msgstr ""
 "中每朵花测量了四个特征：萼片和花瓣的长度和宽度（以厘米为单位）。<br><br>该示"
 "例演示了如何使用绘图生成器模块创建带有 p 值的箱线图"
 
+#, fuzzy
 msgctxt "DataLibrary|"
 msgid "Plot layout"
-msgstr ""
+msgstr "图布局"
 
 msgctxt "DataLibrary|"
 msgid ""

@@ -5167,9 +5167,10 @@ msgid ""
 "<i>Data set included in R.</i>"
 msgstr ""
 
+#, fuzzy
 msgctxt "DataLibrary|"
 msgid "Boxplot"
-msgstr ""
+msgstr "Boxplot"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -5180,9 +5181,10 @@ msgid ""
 "boxplots with p values."
 msgstr ""
 
+#, fuzzy
 msgctxt "DataLibrary|"
 msgid "Plot layout"
-msgstr ""
+msgstr "Diagramm-Layout"
 
 msgctxt "DataLibrary|"
 msgid ""
