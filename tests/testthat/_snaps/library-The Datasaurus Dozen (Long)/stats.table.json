@@ -1,0 +1,254 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "Level": "away",
+      "MeanArithmetic": 47.8347206249462,
+      "Missing": 0,
+      "Std. Deviation": 26.939743419262594,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "bullseye",
+      "MeanArithmetic": 47.83082315530282,
+      "Missing": 0,
+      "Std. Deviation": 26.935726689918784,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "circle",
+      "MeanArithmetic": 47.8377172671831,
+      "Missing": 0,
+      "Std. Deviation": 26.93003608775866,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "dino",
+      "MeanArithmetic": 47.83225281690141,
+      "Missing": 0,
+      "Std. Deviation": 26.935403486939116,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "dots",
+      "MeanArithmetic": 47.839829209014084,
+      "Missing": 0,
+      "Std. Deviation": 26.93019151853346,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "h_lines",
+      "MeanArithmetic": 47.830251913661975,
+      "Missing": 0,
+      "Std. Deviation": 26.93987622043797,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "high_lines",
+      "MeanArithmetic": 47.83545020401409,
+      "Missing": 0,
+      "Std. Deviation": 26.939997961411027,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "slant_down",
+      "MeanArithmetic": 47.8358963309831,
+      "Missing": 0,
+      "Std. Deviation": 26.936104931602998,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "slant_up",
+      "MeanArithmetic": 47.83149565211268,
+      "Missing": 0,
+      "Std. Deviation": 26.93860807084893,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "star",
+      "MeanArithmetic": 47.83954522528169,
+      "Missing": 0,
+      "Std. Deviation": 26.930274688047895,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "v_lines",
+      "MeanArithmetic": 47.83698798840141,
+      "Missing": 0,
+      "Std. Deviation": 26.93768380699213,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "wide_lines",
+      "MeanArithmetic": 47.83160198797183,
+      "Missing": 0,
+      "Std. Deviation": 26.937901927731797,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "x_shape",
+      "MeanArithmetic": 47.83971727938028,
+      "Missing": 0,
+      "Std. Deviation": 26.930001687073133,
+      "Valid": 142,
+      "Variable": "y"
+    },
+    {
+      "Level": "away",
+      "MeanArithmetic": 54.266099784225354,
+      "Missing": 0,
+      "Std. Deviation": 16.769824953994327,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "bullseye",
+      "MeanArithmetic": 54.26873002232394,
+      "Missing": 0,
+      "Std. Deviation": 16.76923949338687,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "circle",
+      "MeanArithmetic": 54.26731970591549,
+      "Missing": 0,
+      "Std. Deviation": 16.760012659825954,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "dino",
+      "MeanArithmetic": 54.26327323943662,
+      "Missing": 0,
+      "Std. Deviation": 16.76514203911679,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "dots",
+      "MeanArithmetic": 54.26030345161972,
+      "Missing": 0,
+      "Std. Deviation": 16.767735488487535,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "h_lines",
+      "MeanArithmetic": 54.26144178309859,
+      "Missing": 0,
+      "Std. Deviation": 16.765897903897017,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "high_lines",
+      "MeanArithmetic": 54.26880527950704,
+      "Missing": 0,
+      "Std. Deviation": 16.766704015934764,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "slant_down",
+      "MeanArithmetic": 54.26784882359155,
+      "Missing": 0,
+      "Std. Deviation": 16.76675894772981,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "slant_up",
+      "MeanArithmetic": 54.265881785352114,
+      "Missing": 0,
+      "Std. Deviation": 16.768852670718164,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "star",
+      "MeanArithmetic": 54.26734110471831,
+      "Missing": 0,
+      "Std. Deviation": 16.76895921625099,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "v_lines",
+      "MeanArithmetic": 54.26992723091549,
+      "Missing": 0,
+      "Std. Deviation": 16.769958611325382,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "wide_lines",
+      "MeanArithmetic": 54.26691630112676,
+      "Missing": 0,
+      "Std. Deviation": 16.769999617526516,
+      "Valid": 142,
+      "Variable": "x"
+    },
+    {
+      "Level": "x_shape",
+      "MeanArithmetic": 54.26015033415493,
+      "Missing": 0,
+      "Std. Deviation": 16.76995769550748,
+      "Valid": 142,
+      "Variable": "x"
+    }
+  ],
+  "footnotes": [],
+  "name": "stats",
+  "overTitle": true,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "Level",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "Valid",
+        "title": "Valid",
+        "type": "integer"
+      },
+      {
+        "name": "Missing",
+        "title": "Missing",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "MeanArithmetic",
+        "title": "Mean (arithmetic)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Std. Deviation",
+        "title": "Std. Deviation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}

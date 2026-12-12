@@ -1,0 +1,63 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "colnames(x)": "contNormal",
+      "contGamma": -0.0960185736017089,
+      "contNormal": 1.1202393681252965,
+      "debMiss1": ""
+    },
+    {
+      "colnames(x)": "contGamma",
+      "contGamma": 2.348283859733539,
+      "contNormal": -0.0960185736017089,
+      "debMiss1": ""
+    },
+    {
+      "colnames(x)": "debMiss1",
+      "contGamma": "",
+      "contNormal": "",
+      "debMiss1": ""
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Some associations cannot be computed due to missing values. Try a different 'Use' setting."
+    }
+  ],
+  "name": "associationMatrix_Covariance",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "colnames(x)",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "contNormal",
+        "title": "contNormal",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "contGamma",
+        "title": "contGamma",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "debMiss1",
+        "title": "debMiss1",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Covariance"
+}

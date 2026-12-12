@@ -24,9 +24,9 @@ test_that("Descriptives (analysis 1) results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-1_figure-1_complaint")
 
-  table <- results[["results"]][["stats"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0, 9, "Complaint"))
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-1-stats")
 
 })
 
@@ -52,9 +52,9 @@ test_that("Descriptives (analysis 2) results match", {
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
   jaspTools::expect_equal_plots(testPlot, "analysis-2_figure-1_complaint")
 
-  table <- results[["results"]][["stats"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(0, 9, "Complaint"))
+  snapshotTableNode <- results[["results"]][["stats"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-stats")
 
 })
 

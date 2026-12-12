@@ -80,11 +80,9 @@ test_that("table results match for a plot with primary factor", {
   options$vioOutlineWidth <- 1.5
   options$widthPlot <- 675
   results <- jaspTools::runAnalysis("raincloudPlots", "palmerPenguins.csv", options)
-  table <- results[["results"]][["containerTables"]][["collection"]][["containerTables_bill_length_mm"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(42, 45.8, 167, "Biscoe", 48.7, 55.9, 34.5, 39.15, 44.65, 124,
-                                      "Dream", 49.85, 58, 32.1, 36.65, 38.9, 51, "Torgersen", 41.1,
-                                      46, 33.5))
+  snapshotTableNode <- results[["results"]][["containerTables"]][["collection"]][["containerTables_bill_length_mm"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "raincloud-plots")
 })
 
 
@@ -158,7 +156,6 @@ test_that("plot with both factors, no box, means, meanLines, and, bootstrapped c
   options$dependentVariables.types <- "scale"
   options$heightPlot <- 550
   options$mean <- TRUE
-  options$meanCiAssumption <- TRUE
   options$meanCiBootstrapSamples <- 1001
   options$meanCiMethod <- "bootstrap"
   options$meanCiWidth <- 0.99
@@ -171,8 +168,6 @@ test_that("plot with both factors, no box, means, meanLines, and, bootstrapped c
   options$primaryFactor.types <- "nominal"
   options$secondaryFactor <- "island"
   options$secondaryFactor.types <- "nominal"
-  options$seed <- 42
-  options$setSeed <- TRUE
   options$showBox <- TRUE
   options$table <- TRUE
   options$tableBoxStatistics <- FALSE
@@ -218,8 +213,6 @@ test_that("table results match for a plot with both factors, no box, means, mean
   options$primaryFactor.types <- "nominal"
   options$secondaryFactor <- "island"
   options$secondaryFactor.types <- "nominal"
-  options$seed <- 42
-  options$setSeed <- TRUE
   options$showBox <- TRUE
   options$table <- TRUE
   options$tableBoxStatistics <- FALSE
@@ -228,14 +221,9 @@ test_that("table results match for a plot with both factors, no box, means, mean
   options$widthPlot <- 675
   set.seed(1)
   results <- jaspTools::runAnalysis("raincloudPlots", "palmerPenguins.csv", options)
-  table <- results[["results"]][["containerTables"]][["collection"]][["containerTables_bill_length_mm"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(37.9669992428727, 38.975, 44, "Adelie", "Biscoe", 39.9830007571273,
-                                      37.6227486231599, 38.5017857142857, 56, "", "Dream", 39.3808228054115,
-                                      37.8165888244058, 38.9509803921569, 51, "", "Torgersen", 40.0853719599079,
-                                      47.760227341363, 48.8338235294118, 68, "Chinstrap", "Dream",
-                                      49.9074197174605, 46.7777368375394, 47.5048780487805, 123, "Gentoo",
-                                      "Biscoe", 48.2320192600216))
+  snapshotTableNode <- results[["results"]][["containerTables"]][["collection"]][["containerTables_bill_length_mm"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "raincloud-plots-2")
 })
 
 
@@ -506,7 +494,6 @@ test_that("plot with custom cloud color matches", {
   options$dependentVariables.types <- "scale"
   options$heightPlot <- 550
   options$mean <- TRUE
-  options$meanCiAssumption <- FALSE
   options$meanCiWidth <- 0.99
   options$meanInterval <- TRUE
   options$meanIntervalOption <- "ci"
@@ -515,8 +502,6 @@ test_that("plot with custom cloud color matches", {
   options$pointOpacity <- 0.25
   options$primaryFactor <- "island"
   options$primaryFactor.types <- "nominal"
-  options$seed <- 42
-  options$setSeed <- TRUE
   options$showBox <- TRUE
   options$table <- TRUE
   options$tableBoxStatistics <- FALSE
