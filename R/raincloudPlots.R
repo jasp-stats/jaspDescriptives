@@ -272,12 +272,20 @@ raincloudPlotsInternal <- function(jaspResults, dataset, options) {
   for (variable in options[["dependentVariables"]]) {
 
     # If plot for variable already exists, we can skip recalculating plot
-    if (!is.null(container$variable)) next
+    if (!is.null(container[[variable]])) next
 
     variablePlot <- createJaspPlot(title = variable, width = options[["widthPlot"]], height = options[["heightPlot"]])
     variablePlot$dependOn(optionContainsValue = list(dependentVariables = variable))  # Depends on respective variable
 
-    variablePlot[["plotObject"]] <- .rainFillPlot(dataInfo, options, variable)
+    plotData <- dataInfo
+    columns <- unique(c(variable, "primaryFactor", "secondaryFactor", "covariate", "observationId"))
+    plotData$dataset <- dataInfo$dataset[complete.cases(dataInfo$dataset[[variable]]), columns, drop = FALSE]
+    plotData$numberOfExclusionsPerVariable <- dataInfo$numberOfExclusionsPerVariable[variable]
+    plotData$intervalBounds <- dataInfo$intervalBounds[variable]
+    variablePlot[["plotObject"]] <- jaspGraphs::createJaspPlotRecipe(
+      fun = .rainFillPlot,
+      args = list(dataInfo = plotData, options = options, inputVariable = variable)
+    )
 
     container[[variable]] <- variablePlot
   }  # End of for loop
@@ -290,10 +298,7 @@ raincloudPlotsInternal <- function(jaspResults, dataset, options) {
 # Fills each inputPlot from .rainCreatePlots() with ggplot + palettes + geom_rain() + theme
 .rainFillPlot <- function(dataInfo, options, inputVariable) {
 
-  # Filter to complete cases for this specific dependent variable
-  # This ensures missing values in one variable don't affect other variables
   dataset <- dataInfo$dataset
-  dataset <- dataset[complete.cases(dataset[[inputVariable]]), ]
 
   # Ggplot() with aes()
   # old and bad approach
@@ -462,7 +467,7 @@ raincloudPlotsInternal <- function(jaspResults, dataset, options) {
     # suppress any spurious colour legend
     "none"
   }
-  guide <- ggplot2::guides(fill = guideFill, colour = guideColor, color = guideColor)
+  guide <- ggplot2::guides(fill = guideFill, colour = guideColor)
 
   legendCloser <- ggplot2::theme(
     legend.box.spacing = ggplot2::unit(0, "pt"),
@@ -656,6 +661,7 @@ raincloudPlotsInternal <- function(jaspResults, dataset, options) {
   tempPlot <- plotInProgress + ggrain::geom_rain(
     violin.args = vioArgs,
     violin.args.pos  = list(width = options[["vioHeight"]]),
+    point.args.pos = list(position = "identity"),
     likert      = FALSE
   )
   tempPlotBuild <- ggplot2::ggplot_build(tempPlot)
@@ -1104,6 +1110,9 @@ StatHalfYdensity_custom <- ggplot2::ggproto(
   plotContainer <- jaspResults[["containerRaincloudPlots"]]
   targetJaspPlot <- plotContainer[[inputVariable]]
   targetPlotObject <- targetJaspPlot[["plotObject"]]
+  if (jaspGraphs::isJaspPlotRecipe(targetPlotObject))
+    targetPlotObject <- jaspGraphs::materializeJaspPlotRecipe(targetPlotObject)
+  layers <- ggplot2::ggplot_build(targetPlotObject)$data
 
   # Extract observed factor combinations and remove duplicate levels of primaryFactor for table
   # Filter to complete cases for this variable so the n counts are correct
@@ -1125,13 +1134,13 @@ StatHalfYdensity_custom <- ggplot2::ggproto(
   combinations$primaryFactor <- tidyLevels
 
   boxDataIndex <- if (options[["observationId"]] == "") 2 else 3
-  boxData <- ggplot2::ggplot_build(targetPlotObject)$data[[boxDataIndex]]
+  boxData <- layers[[boxDataIndex]]
 
   tableStatistics <- cbind(combinations, boxData)
 
   if (options[["mean"]]) {
     meanDataIndex <- if (options[["observationId"]] == "") 6 else 7
-    tableStatistics$mean <- ggplot2::ggplot_build(targetPlotObject)$data[[meanDataIndex]]$y_orig
+    tableStatistics$mean <- layers[[meanDataIndex]]$y_orig
   }
   if (options[["meanInterval"]] || options[["meanIntervalCustom"]]) {
     tableStatistics$lowerBound <- dataInfo$intervalBounds[[inputVariable]]$lowerBound

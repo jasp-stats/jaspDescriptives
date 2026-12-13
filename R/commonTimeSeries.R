@@ -193,16 +193,11 @@
 .tsFillTimeSeriesPlot <- function(timeSeriesPlot, dataset, options, type, distribution, yName = NULL) {
   if (is.null(yName)) yName <- options$dependent[1]
 
-  dat <- dataset
-
-  p <- .tsJASPScatterPlot(dat$t, dat$y,
-    yName = yName, xName = "t",
-    addSmooth = FALSE, plotAbove = "none",
-    plotRight = distribution,
-    type = type
+  timeSeriesPlot$plotObject <- jaspGraphs::createJaspPlotRecipe(
+    fun = .tsJASPScatterPlot,
+    args = list(x = dataset$t, y = dataset$y, yName = yName, xName = "t",
+                addSmooth = FALSE, plotAbove = "none", plotRight = distribution, type = type)
   )
-
-  timeSeriesPlot$plotObject <- p
 }
 
 .tsAcfBartlett <- function(r, N, ci = 0.95) {
@@ -241,11 +236,7 @@
   yRange <- dat$acf
   xBreaks <- jaspGraphs::getPrettyAxisBreaks(dat$lag)
   xBreaks <- xBreaks[!xBreaks %% 1] # keep only integers
-  xMin <- min(xBreaks)
-  xMax <- max(xBreaks)
-
-  p <- ggplot2::ggplot()
-
+  bandData <- NULL
   if (ci) {
     # add confidence bounds
     if (ciType == "whiteNoise") {
@@ -263,7 +254,21 @@
     }
 
     yRange <- c(yRange, bandData$upper, bandData$lower)
+  }
 
+  plot$plotObject <- jaspGraphs::createJaspPlotRecipe(
+    fun = .tsDrawACF,
+    args = list(dat = dat, bandData = bandData, xBreaks = xBreaks,
+                yBreaks = jaspGraphs::getPrettyAxisBreaks(yRange), type = type)
+  )
+  return(invisible(prepared$note))
+}
+
+.tsDrawACF <- function(dat, bandData, xBreaks, yBreaks, type) {
+  xMin <- min(xBreaks)
+  xMax <- max(xBreaks)
+  p <- ggplot2::ggplot()
+  if (!is.null(bandData)) {
     p <- p +
       ggplot2::geom_ribbon(
         data = bandData,
@@ -271,18 +276,13 @@
       )
   }
 
-  yBreaks <- jaspGraphs::getPrettyAxisBreaks(yRange)
-
-  p <- p +
+  p +
     ggplot2::scale_x_continuous(name = gettext("Lag"), breaks = xBreaks, limits = range(xBreaks)) +
     ggplot2::scale_y_continuous(name = type, breaks = yBreaks, limits = range(yBreaks)) +
     ggplot2::geom_linerange(data = dat, ggplot2::aes(x = lag, ymin = 0, ymax = acf), size = 1) +
     ggplot2::geom_segment(ggplot2::aes(x = xMin, xend = xMax, y = 0, yend = 0), alpha = 0.5) +
     jaspGraphs::geom_rangeframe() +
     jaspGraphs::themeJaspRaw()
-
-  plot$plotObject <- p
-  return(invisible(prepared$note))
 }
 
 # custom JASPScatterPlot function because x may be a date...

@@ -39,7 +39,9 @@ acfBandPlot <- function(y, type = "ACF", zeroLag = FALSE, maxLag = 3,
 }
 
 acfBandLayer <- function(result, geom) {
-  layers <- Filter(function(layer) inherits(layer$geom, geom), result$plot$layers)
+  expect_s3_class(result$plot, "jaspPlotRecipe")
+  plot <- jaspGraphs::materializeJaspPlotRecipe(result$plot)
+  layers <- Filter(function(layer) inherits(layer$geom, geom), plot$layers)
   expect_length(layers, 1L)
   result <- layers[[1L]]$data
   rownames(result) <- NULL
