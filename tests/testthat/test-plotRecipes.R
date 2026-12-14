@@ -70,11 +70,11 @@ test_that("small descriptives plot builders materialize from recipes", {
   expect_true(all(vapply(plots, ggplot2::is_ggplot, logical(1L))))
 })
 
-test_that("correlation matrix materializes from a recipe", {
+test_that("correlation matrix redraws as facets with independent histogram axes", {
   recipe <- jaspGraphs::createJaspPlotRecipe(
     "jaspDescriptives:::.plotCorrelationMatrixDescriptives",
     list(
-      dataset = data.frame(x = c(1, 2, 3, 4), y = c(2, 1, 4, 3)),
+      dataset = data.frame(x = c(1, 2, 3, 4, NA), y = c(2, 1, 4, 3, 5)),
       variables = c("x", "y"),
       errors = c("", ""),
       displayDensity = TRUE,
@@ -84,9 +84,24 @@ test_that("correlation matrix materializes from a recipe", {
     )
   )
 
-  plot <- jaspGraphs::materializeJaspPlotRecipe(recipe)
-  expect_s3_class(plot, "jaspMatrixPlot")
-  expect_length(plot$subplots, 7L)
+  plot <- jaspGraphs::materializeJaspPlotRecipe(unserialize(serialize(recipe, NULL)))
+  expect_true(ggplot2::is_ggplot(plot))
+  expect_s3_class(plot$facet, "FacetGrid2")
+  expect_identical(jaspGraphs::plotEditingOptions(plot)$errorType, "validationError")
+
+  built <- ggplot2::ggplot_build(plot)
+  panels <- built$layout$panel_params
+  expect_equal(panels[[2L]]$x.range, panels[[4L]]$x.range)
+  expect_false(identical(panels[[1L]]$y.range, panels[[2L]]$y.range))
+  pointLayer <- which(vapply(plot$layers, function(layer) inherits(layer$geom, "GeomPoint"), logical(1L)))
+  points <- built$data[[pointLayer]]
+  expect_equal(points$x, c(2, 1, 4, 3))
+  expect_equal(points$y, 1:4)
+  expect_true(all(as.integer(points$PANEL) == 2L))
+
+  recipe$args$errors <- c("No data for x", "No data for y")
+  empty <- ggplot2::ggplot_build(jaspGraphs::materializeJaspPlotRecipe(recipe))
+  expect_setequal(empty$data[[1L]]$label, recipe$args$errors)
 })
 plotTestContainer <- function(...) {
   container <- new.env(parent = emptyenv())
