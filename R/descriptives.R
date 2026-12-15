@@ -1041,69 +1041,6 @@ DescriptivesInternal <- function(jaspResults, dataset, options) {
   return(createJaspPlot(plot = plotRecipe, width = 250 * l + 20, aspectRatio = 1, title = name, dependencies = depends))
 }
 
-.plotCorrelationMatrixDescriptives <- function(dataset, variables, errors,
-                                                displayDensity, rugs,
-                                                binWidthType, numberOfBins) {
-  l <- length(variables)
-
-  plotMat <- matrix(list(), l, l)
-  axisBreaks <- vector("list", l)
-
-  # minor adjustments to plot margin to avoid cutting off the x-axis labels
-  adjMargin <- ggplot2::theme(plot.margin = ggplot2::unit(c(.25, .40, .25, .25), "cm"))
-
-  oldFontSize <- jaspGraphs::getGraphOption("fontsize")
-  jaspGraphs::setGraphOption("fontsize", .85 * oldFontSize)
-  on.exit(jaspGraphs::setGraphOption("fontsize", oldFontSize), add = TRUE)
-
-  # first do the diagonal and store breaks
-  for (row in seq_along(variables)) {
-    if (errors[[row]] != "") {
-      plotMat[[row, row]] <- .displayErrorDescriptives(errorMessage = errors[[row]])
-    } else {
-      plotMat[[row, row]] <- .plotMarginal(
-        column         = dataset[[variables[[row]]]],
-        variableName   = NULL,
-        displayDensity = displayDensity,
-        rugs           = rugs,
-        binWidthType   = binWidthType,
-        numberOfBins   = numberOfBins,
-        lwd            = .7
-      )
-      axisBreaks[[row]] <- jaspGraphs::getAxisBreaks(plotMat[[row, row]])
-    }
-  }
-
-  # now do off-diagonal and use the same breaks
-  for (row in seq_len(l - 1)) {
-    for (col in seq(row + 1, l)) {
-      if (errors[[row]] != "") {
-        plotMat[[row, col]] <- .displayErrorDescriptives(errorMessage = errors[[row]])
-      } else if (errors[[col]] != "") {
-        plotMat[[row, col]] <- .displayErrorDescriptives(errorMessage = errors[[col]])
-      } else {
-        plotMat[[row, col]] <- .plotScatterDescriptives(
-          xVar    = dataset[[variables[[col]]]],
-          yVar    = dataset[[variables[[row]]]],
-          xBreaks = axisBreaks[[col]]$x,
-          yBreaks = axisBreaks[[row]]$x
-        ) + adjMargin
-      }
-    }
-  }
-
-  jaspGraphs::setGraphOption("fontsize", oldFontSize)
-
-  # slightly adjust the positions of the labels left and above the plots.
-  labelPos <- matrix(.5, 4, 2)
-  labelPos[1, 1] <- .55
-  labelPos[4, 2] <- .65
-  jaspGraphs::ggMatrixPlot(
-    plotList = plotMat, leftLabels = variables, topLabels = variables,
-    scaleXYlabels = NULL, labelPos = labelPos
-  )
-}
-
 .poly.predDescriptives <- function(fit, plot = NULL, line = FALSE, xMin, xMax, lwd) {
   # create function formula
   f <- vector("character", 0)
@@ -1131,56 +1068,6 @@ DescriptivesInternal <- function(jaspResults, dataset, options) {
     plot <- plot + ggplot2::geom_line(data = data.frame(x, predY), mapping = ggplot2::aes(x = x, y = predY), size = lwd)
     return(plot)
   }
-}
-
-
-.plotScatterDescriptives <- function(xVar, yVar, xBreaks = NULL, yBreaks = NULL, xName = NULL, yName = NULL) {
-
-  d <- data.frame(x = xVar, y = yVar)
-  d <- na.omit(d)
-
-  if (is.null(xBreaks))
-    xBreaks <- jaspGraphs::getPrettyAxisBreaks(d$x)
-
-  fit <- NULL
-
-  fit <- lm(y ~ poly(x, 1, raw = TRUE), d)
-  lineObj <- .poly.predDescriptives(fit, line = FALSE, xMin = xBreaks[1], xMax = xBreaks[length(xBreaks)], lwd = lwd)
-  rangeLineObj <- c(lineObj[1], lineObj[length(lineObj)])
-  yLimits <- range(c(pretty(yVar)), rangeLineObj)
-
-  if (!all(is.na(yLimits))) { # this is NA in case both x and y only contain a single unique value
-    if (is.null(yBreaks) || yLimits[1L] <= yBreaks[1L] || yLimits[2L] >= yBreaks[length(yBreaks)]) {
-      yBreaks <- jaspGraphs::getPrettyAxisBreaks(yLimits)
-    }
-  }
-
-
-  p <- ggplot2::ggplot(data = d, ggplot2::aes(x = x, y = y)) +
-    jaspGraphs::geom_point()
-
-  xr <- range(xBreaks)
-  dfLine <- data.frame(x = xr, y = rangeLineObj)
-  p <- p +
-    ggplot2::geom_line(data = dfLine, ggplot2::aes(x = x, y = y), size = .7, inherit.aes = FALSE) +
-    ggplot2::scale_x_continuous(name = xName, breaks = xBreaks, limits = range(xBreaks)) +
-    ggplot2::scale_y_continuous(name = yName, breaks = yBreaks, limits = range(yBreaks))
-
-  return(jaspGraphs::themeJasp(p))
-}
-
-
-### empty Plot with error message ###
-.displayErrorDescriptives <- function(errorMessage = NULL) {
-  df <- data.frame(
-    x = 0, y = 1,
-    # base R version of stringr::str_wrap that automatically places \n after about 40 characters (but does not split words)
-    label = paste(strwrap(errorMessage, width = 40, prefix = "\n", initial = ""), collapse = "")
-  )
-  p <- ggplot2::ggplot(data = df, ggplot2::aes(x = x, y = y, label = label)) +
-    ggplot2::geom_text(size = .4 * jaspGraphs::getGraphOption("fontsize")) +
-    jaspGraphs::getEmptyTheme()
-  return(p)
 }
 
 
@@ -1496,19 +1383,7 @@ DescriptivesInternal <- function(jaspResults, dataset, options) {
   if (length(variable) == 0)
     return(NULL)
 
-  if (binWidthType == "doane") { # https://en.wikipedia.org/wiki/Histogram#Doane's_formula
-    sigma.g1 <- sqrt((6 * (length(variable) - 2)) / ((length(variable) + 1) * (length(variable) + 3)))
-    g1 <- mean(abs(variable)^3)
-    k <- 1 + log2(length(variable)) + log2(1 + (g1 / sigma.g1))
-    binWidthType <- k
-  } else if (binWidthType == "fd" && nclass.FD(variable) > 10000) { # FD-method will produce extreme number of bins and crash ggplot, mention this in footnote
-    binWidthType <- 10000
-  } else if (binWidthType == "manual") {
-    binWidthType <- numberOfBins
-  }
-
-
-  h <- hist(variable, plot = FALSE, breaks = binWidthType)
+  h <- .descriptivesHistogram(variable, binWidthType, numberOfBins)
 
   if (!displayDensity) {
     yhigh <- max(h$counts)
@@ -1577,6 +1452,21 @@ DescriptivesInternal <- function(jaspResults, dataset, options) {
     p <- p + ggplot2::theme(axis.ticks.y = ggplot2::element_blank())
 
   return(p)
+}
+
+.descriptivesHistogram <- function(variable, binWidthType, numberOfBins) {
+  if (binWidthType == "doane") { # https://en.wikipedia.org/wiki/Histogram#Doane's_formula
+    sigma.g1 <- sqrt((6 * (length(variable) - 2)) / ((length(variable) + 1) * (length(variable) + 3)))
+    g1 <- mean(abs(variable)^3)
+    k <- 1 + log2(length(variable)) + log2(1 + (g1 / sigma.g1))
+    binWidthType <- k
+  } else if (binWidthType == "fd" && nclass.FD(variable) > 10000) { # FD-method will produce extreme number of bins and crash ggplot, mention this in footnote
+    binWidthType <- 10000
+  } else if (binWidthType == "manual") {
+    binWidthType <- numberOfBins
+  }
+
+  hist(variable, plot = FALSE, breaks = binWidthType)
 }
 
 .descriptivesDotPlots <- function(dataset, options, variable, variableType) {

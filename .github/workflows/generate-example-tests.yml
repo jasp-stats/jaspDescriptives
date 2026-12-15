@@ -1,0 +1,26 @@
+name: Generate unit tests from JASP files
+
+on:
+  push:
+    branches:
+      - master
+    paths: ['inst/examples/*.jasp', 'tests/testthat/jaspfiles/*/*.jasp', '.github/workflows/generate-example-tests.yml']
+  pull_request:
+    paths: ['inst/examples/*.jasp', 'tests/testthat/jaspfiles/*/*.jasp', '.github/workflows/generate-example-tests.yml']
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'JASP files to regenerate (relative to the module, comma-separated), or all. Empty: those that are out of date.'
+        required: false
+        default: ''
+
+jobs:
+  generate-example-tests:
+    uses: jasp-stats/jasp-actions/.github/workflows/generate-example-tests.yml@master
+    with:
+      files: ${{ inputs.files }}
+    secrets:
+      PUSH_TOKEN: ${{ secrets.REPOS_KEY }}
+    permissions:
+      contents: write
+      pull-requests: write

@@ -1,0 +1,92 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "Level": "1",
+      "Maximum": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": 3.7
+      },
+      "MeanArithmetic": 0.75,
+      "Minimum": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -1.6
+      },
+      "Missing": 0,
+      "Std. Deviation": 1.7890096577591625,
+      "Valid": 10,
+      "Variable": "extra"
+    },
+    {
+      "Level": "2",
+      "Maximum": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": 5.5
+      },
+      "MeanArithmetic": 2.33,
+      "Minimum": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.1
+      },
+      "Missing": 0,
+      "Std. Deviation": 2.002248735796829,
+      "Valid": 10,
+      "Variable": "extra"
+    }
+  ],
+  "footnotes": [],
+  "name": "stats",
+  "overTitle": true,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "Level",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "Valid",
+        "title": "Valid",
+        "type": "integer"
+      },
+      {
+        "name": "Missing",
+        "title": "Missing",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "MeanArithmetic",
+        "title": "Mean (arithmetic)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Std. Deviation",
+        "title": "Std. Deviation",
+        "type": "number"
+      },
+      {
+        "name": "Minimum",
+        "title": "Minimum",
+        "type": "mixed"
+      },
+      {
+        "name": "Maximum",
+        "title": "Maximum",
+        "type": "mixed"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}

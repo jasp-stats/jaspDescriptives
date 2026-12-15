@@ -1,5 +1,7 @@
 import(jaspBase)
 importFrom(ggplot2, after_stat)
+S3method(jaspGraphs::getPlotEditingOptions, jaspDescriptivesCorrelationMatrix)
+S3method(jaspGraphs::plotEditing, jaspDescriptivesCorrelationMatrix)
 export(Descriptives)
 export(DescriptivesInternal)
 export(.descriptivesScatterPlots)

@@ -1,14 +1,6 @@
 context("Descriptives Time Series")
 
-qmlFile <- if (isTRUE(as.logical(Sys.getenv("CI", "false")))) {
-  system.file("qml", "common", "DescriptivesTimeSeriesForm.qml", package = "jaspDescriptives")
-} else if (endsWith(getwd(), "testthat")) {
-  "../../inst/qml/common/DescriptivesTimeSeriesForm.qml"
-} else {
-  "inst/qml/common/DescriptivesTimeSeriesForm.qml"
-}
-
-options <- jaspTools:::readQML(qmlFile)
+options <- jaspTools::analysisOptions("DescriptivesTimeSeries")
 options$dependent <- "visits"
 options$time <- "date"
 options$lagPlot <- TRUE
@@ -25,10 +17,8 @@ test_that("Autocorrelation Function plot matches", {
 })
 
 test_that("Descriptive Statistics table results match", {
-  table <- results[["results"]][["descriptivesTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.756356922794839, 3594, 4456, 1839.74007220217, 214, 0, 4242,
-                                      734.307307636129, 214, 277, 539207.222047821, "visits"))
+  table <- results[["results"]][["descriptivesTable"]]
+  jaspTools::expect_snapshot_table(table, "descriptive-statistics")
 })
 
 test_that("Lag Plot matches", {

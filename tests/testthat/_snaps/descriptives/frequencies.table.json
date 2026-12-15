@@ -1,0 +1,120 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".isNewGroup": true,
+      "Cumulative Percent": 44.827586206896555,
+      "Frequency": 26,
+      "Level": "f",
+      "Percent": 44.827586206896555,
+      "Valid Percent": 44.827586206896555,
+      "factor": "0"
+    },
+    {
+      ".isNewGroup": false,
+      "Cumulative Percent": 100,
+      "Frequency": 32,
+      "Level": "m",
+      "Percent": 55.172413793103445,
+      "Valid Percent": 55.172413793103445,
+      "factor": "0"
+    },
+    {
+      ".isNewGroup": false,
+      "Cumulative Percent": "",
+      "Frequency": 0,
+      "Level": "Missing",
+      "Percent": 0,
+      "Valid Percent": "",
+      "factor": ""
+    },
+    {
+      ".isNewGroup": false,
+      "Cumulative Percent": "",
+      "Frequency": 58,
+      "Level": "Total",
+      "Percent": 100,
+      "Valid Percent": "",
+      "factor": ""
+    },
+    {
+      ".isNewGroup": true,
+      "Cumulative Percent": 57.14285714285714,
+      "Frequency": 24,
+      "Level": "f",
+      "Percent": 57.14285714285714,
+      "Valid Percent": 57.14285714285714,
+      "factor": "1"
+    },
+    {
+      ".isNewGroup": false,
+      "Cumulative Percent": 100,
+      "Frequency": 18,
+      "Level": "m",
+      "Percent": 42.857142857142854,
+      "Valid Percent": 42.857142857142854,
+      "factor": "1"
+    },
+    {
+      ".isNewGroup": false,
+      "Cumulative Percent": "",
+      "Frequency": 0,
+      "Level": "Missing",
+      "Percent": 0,
+      "Valid Percent": "",
+      "factor": ""
+    },
+    {
+      ".isNewGroup": false,
+      "Cumulative Percent": "",
+      "Frequency": 42,
+      "Level": "Total",
+      "Percent": 100,
+      "Valid Percent": "",
+      "factor": ""
+    }
+  ],
+  "footnotes": [],
+  "name": "tables_facGender",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "factor",
+        "title": "contBinom",
+        "type": "string"
+      },
+      {
+        "name": "Level",
+        "title": "facGender",
+        "type": "string"
+      },
+      {
+        "name": "Frequency",
+        "title": "Frequency",
+        "type": "integer"
+      },
+      {
+        "format": "dp:1",
+        "name": "Percent",
+        "title": "Percent",
+        "type": "number"
+      },
+      {
+        "format": "dp:1",
+        "name": "Valid Percent",
+        "title": "Valid Percent",
+        "type": "number"
+      },
+      {
+        "format": "dp:1",
+        "name": "Cumulative Percent",
+        "title": "Cumulative Percent",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Frequencies for facGender"
+}

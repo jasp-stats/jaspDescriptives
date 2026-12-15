@@ -1,0 +1,235 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "Maximum": {
+        "format": null,
+        "type": "string",
+        "value": "e"
+      },
+      "MeanArithmetic": null,
+      "Minimum": {
+        "format": null,
+        "type": "string",
+        "value": "a"
+      },
+      "Missing": 0,
+      "Std. Deviation": null,
+      "Valid": 5,
+      "Variable": "ord",
+      "eg1": {
+        "format": null,
+        "type": "string",
+        "value": "a"
+      },
+      "eg2": {
+        "format": null,
+        "type": "string",
+        "value": "b"
+      },
+      "eg3": {
+        "format": null,
+        "type": "string",
+        "value": "c"
+      },
+      "eg4": {
+        "format": null,
+        "type": "string",
+        "value": "d"
+      },
+      "pc2": {
+        "format": null,
+        "type": "string",
+        "value": "a"
+      },
+      "pc5": {
+        "format": null,
+        "type": "string",
+        "value": "a"
+      },
+      "pc8": {
+        "format": null,
+        "type": "string",
+        "value": "a"
+      },
+      "q1": {
+        "format": null,
+        "type": "string",
+        "value": "a"
+      },
+      "q2": {
+        "format": null,
+        "type": "string",
+        "value": "b"
+      },
+      "q3": {
+        "format": null,
+        "type": "string",
+        "value": "d"
+      }
+    },
+    {
+      "Maximum": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": 0.944
+      },
+      "MeanArithmetic": 0.45959999999999995,
+      "Minimum": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.045
+      },
+      "Missing": 0,
+      "Std. Deviation": 0.4647938252601899,
+      "Valid": 5,
+      "Variable": "con",
+      "eg1": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.045
+      },
+      "eg2": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.016
+      },
+      "eg3": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": 0.594
+      },
+      "eg4": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": 0.821
+      },
+      "pc2": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.045
+      },
+      "pc5": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.045
+      },
+      "pc8": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.045
+      },
+      "q1": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.045
+      },
+      "q2": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": -0.016
+      },
+      "q3": {
+        "format": "sf:4;dp:3",
+        "type": "number",
+        "value": 0.821
+      }
+    }
+  ],
+  "footnotes": [],
+  "name": "stats",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "Valid",
+        "title": "Valid",
+        "type": "integer"
+      },
+      {
+        "name": "Missing",
+        "title": "Missing",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "MeanArithmetic",
+        "title": "Mean (arithmetic)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Std. Deviation",
+        "title": "Std. Deviation",
+        "type": "number"
+      },
+      {
+        "name": "Minimum",
+        "title": "Minimum",
+        "type": "mixed"
+      },
+      {
+        "name": "Maximum",
+        "title": "Maximum",
+        "type": "mixed"
+      },
+      {
+        "name": "q1",
+        "title": "25th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "q2",
+        "title": "50th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "q3",
+        "title": "75th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "eg1",
+        "title": "20th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "eg2",
+        "title": "40th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "eg3",
+        "title": "60th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "eg4",
+        "title": "80th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "pc2",
+        "title": "2th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "pc5",
+        "title": "5th percentile",
+        "type": "mixed"
+      },
+      {
+        "name": "pc8",
+        "title": "8th percentile",
+        "type": "mixed"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}
