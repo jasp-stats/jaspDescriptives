@@ -1,0 +1,77 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "left": "  -3",
+      "right": "0",
+      "sep": "|"
+    },
+    {
+      "left": "  -2",
+      "right": "320",
+      "sep": "|"
+    },
+    {
+      "left": "  -1",
+      "right": "66644444431000",
+      "sep": "|"
+    },
+    {
+      "left": "  -0",
+      "right": "999988888877777777666666554444444432211111",
+      "sep": "|"
+    },
+    {
+      "left": "   0",
+      "right": "01122233333344445555556666889",
+      "sep": "|"
+    },
+    {
+      "left": "   1",
+      "right": "0001469",
+      "sep": "|"
+    },
+    {
+      "left": "   2",
+      "right": "27",
+      "sep": "|"
+    },
+    {
+      "left": "   3",
+      "right": "04",
+      "sep": "|"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The decimal point is at the |"
+    }
+  ],
+  "name": "stemAndLeaf_stem_and_leaf_contNormal",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "left",
+        "title": "Stem",
+        "type": "integer"
+      },
+      {
+        "name": "sep",
+        "title": "",
+        "type": "separator"
+      },
+      {
+        "name": "right",
+        "title": "Leaf",
+        "type": "string"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "contNormal"
+}

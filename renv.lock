@@ -281,14 +281,6 @@
         "stats"
       ]
     },
-    "brio": {
-      "Package": "brio",
-      "Version": "1.1.5",
-      "Source": "Repository",
-      "Requirements": [
-        "R"
-      ]
-    },
     "broom": {
       "Package": "broom",
       "Version": "1.0.13",
@@ -496,16 +488,6 @@
         "R"
       ]
     },
-    "crayon": {
-      "Package": "crayon",
-      "Version": "1.5.3",
-      "Source": "Repository",
-      "Requirements": [
-        "grDevices",
-        "methods",
-        "utils"
-      ]
-    },
     "crosstalk": {
       "Package": "crosstalk",
       "Version": "1.2.2",
@@ -554,19 +536,6 @@
         "R",
         "R6",
         "cli",
-        "utils"
-      ]
-    },
-    "diffobj": {
-      "Package": "diffobj",
-      "Version": "0.3.10",
-      "Source": "Repository",
-      "Requirements": [
-        "R",
-        "crayon",
-        "methods",
-        "stats",
-        "tools",
         "utils"
       ]
     },
@@ -1194,9 +1163,7 @@
         "plotly",
         "R6",
         "rlang",
-        "scales",
-        "testthat",
-        "vdiffr"
+        "scales"
       ],
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
@@ -1676,25 +1643,6 @@
         "utils"
       ]
     },
-    "pkgload": {
-      "Package": "pkgload",
-      "Version": "1.5.3",
-      "Source": "Repository",
-      "Requirements": [
-        "R",
-        "cli",
-        "desc",
-        "fs",
-        "glue",
-        "lifecycle",
-        "methods",
-        "pkgbuild",
-        "processx",
-        "rlang",
-        "rprojroot",
-        "utils"
-      ]
-    },
     "plotly": {
       "Package": "plotly",
       "Version": "4.12.1",
@@ -1761,12 +1709,6 @@
         "graphics",
         "stats"
       ]
-    },
-    "praise": {
-      "Package": "praise",
-      "Version": "1.0.0",
-      "Source": "Repository",
-      "Requirements": []
     },
     "processx": {
       "Package": "processx",
@@ -1931,14 +1873,6 @@
         "grDevices",
         "graphics",
         "stats"
-      ]
-    },
-    "rprojroot": {
-      "Package": "rprojroot",
-      "Version": "2.1.1",
-      "Source": "Repository",
-      "Requirements": [
-        "R"
       ]
     },
     "rstatix": {
@@ -2110,32 +2044,6 @@
         "lifecycle",
         "tools",
         "utils"
-      ]
-    },
-    "testthat": {
-      "Package": "testthat",
-      "Version": "3.3.2",
-      "Source": "Repository",
-      "Requirements": [
-        "R",
-        "R6",
-        "brio",
-        "callr",
-        "cli",
-        "desc",
-        "evaluate",
-        "jsonlite",
-        "lifecycle",
-        "magrittr",
-        "methods",
-        "pkgload",
-        "praise",
-        "processx",
-        "ps",
-        "rlang",
-        "utils",
-        "waldo",
-        "withr"
       ]
     },
     "textshaping": {
@@ -2316,19 +2224,6 @@
       "Source": "Repository",
       "Requirements": [
         "R"
-      ]
-    },
-    "waldo": {
-      "Package": "waldo",
-      "Version": "0.6.2",
-      "Source": "Repository",
-      "Requirements": [
-        "R",
-        "cli",
-        "diffobj",
-        "glue",
-        "methods",
-        "rlang"
       ]
     },
     "withr": {

@@ -1,0 +1,85 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "MeanArithmetic": -0.18874858754,
+      "MeanCILB": -0.396193843016565,
+      "MeanCIUB": 0.018696667936564965,
+      "SdCILB": 0.8554003241594701,
+      "SdCIUB": 1.2537092681129773,
+      "Std. Deviation": 1.0584136091931624,
+      "Variable": "contNormal",
+      "Variance": 1.1202393681252965,
+      "VarianceCILB": 0.7317101392915328,
+      "VarianceCIUB": 1.571787032498669
+    }
+  ],
+  "footnotes": [],
+  "name": "stats",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "MeanArithmetic",
+        "title": "Mean (arithmetic)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "MeanCILB",
+        "title": "95% CI A. Mean Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "MeanCIUB",
+        "title": "95% CI A. Mean Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Std. Deviation",
+        "title": "Std. Deviation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SdCILB",
+        "title": "95% CI Std. Dev. Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "SdCIUB",
+        "title": "95% CI Std. Dev. Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Variance",
+        "title": "Variance",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "VarianceCILB",
+        "title": "95% CI Variance Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "VarianceCIUB",
+        "title": "95% CI Variance Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}

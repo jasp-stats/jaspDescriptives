@@ -1,0 +1,34 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "Missing": 0,
+      "Valid": 9,
+      "Variable": "Complaint"
+    }
+  ],
+  "footnotes": [],
+  "name": "stats",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "Valid",
+        "title": "Valid",
+        "type": "integer"
+      },
+      {
+        "name": "Missing",
+        "title": "Missing",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}

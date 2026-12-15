@@ -1,0 +1,97 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "ar": 0.7563569227948391,
+      "end": 3594,
+      "max": 4456,
+      "mean": 1839.7400722021662,
+      "min": 214,
+      "missing": 0,
+      "range": 4242,
+      "sd": 734.3073076361292,
+      "start": 214,
+      "valid": 277,
+      "var": 539207.2220478208,
+      "variable": "visits"
+    }
+  ],
+  "footnotes": [],
+  "name": "descriptivesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "variable",
+        "title": " ",
+        "type": "string"
+      },
+      {
+        "name": "valid",
+        "title": "Valid",
+        "type": "integer"
+      },
+      {
+        "name": "missing",
+        "title": "Missing",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sd",
+        "title": "Std. Deviation",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "var",
+        "title": "Variance",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "range",
+        "title": "Range",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "min",
+        "title": "Minimum",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "max",
+        "title": "Maximum",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "start",
+        "title": "Start",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "end",
+        "title": "End",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ar",
+        "title": "Lag 1 Autocorrelation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}

@@ -1,0 +1,55 @@
+{
+  "casesAcrossColumns": true,
+  "data": [
+    {
+      "MeanArithmetic": 47.83082315530282,
+      "Missing": 0,
+      "Std. Deviation": 26.935726689918784,
+      "Valid": 142,
+      "Variable": "bullseye_y"
+    },
+    {
+      "MeanArithmetic": 54.26873002232394,
+      "Missing": 0,
+      "Std. Deviation": 16.76923949338687,
+      "Valid": 142,
+      "Variable": "bullseye_x"
+    }
+  ],
+  "footnotes": [],
+  "name": "stats",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Variable",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "Valid",
+        "title": "Valid",
+        "type": "integer"
+      },
+      {
+        "name": "Missing",
+        "title": "Missing",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "MeanArithmetic",
+        "title": "Mean (arithmetic)",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Std. Deviation",
+        "title": "Std. Deviation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Descriptive Statistics"
+}

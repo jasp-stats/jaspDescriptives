@@ -1,0 +1,97 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lowerBound": 37.96699924287273,
+      "mean": 38.975,
+      "n": 44,
+      "primaryFactor": "Adelie",
+      "secondaryFactor": "Biscoe",
+      "upperBound": 39.98300075712727
+    },
+    {
+      "lowerBound": 37.62274862315991,
+      "mean": 38.50178571428572,
+      "n": 56,
+      "primaryFactor": "",
+      "secondaryFactor": "Dream",
+      "upperBound": 39.380822805411526
+    },
+    {
+      "lowerBound": 37.816588824405834,
+      "mean": 38.950980392156865,
+      "n": 51,
+      "primaryFactor": "",
+      "secondaryFactor": "Torgersen",
+      "upperBound": 40.085371959907896
+    },
+    {
+      "lowerBound": 47.760227341363034,
+      "mean": 48.83382352941177,
+      "n": 68,
+      "primaryFactor": "Chinstrap",
+      "secondaryFactor": "Dream",
+      "upperBound": 49.9074197174605
+    },
+    {
+      "lowerBound": 46.77773683753935,
+      "mean": 47.50487804878049,
+      "n": 123,
+      "primaryFactor": "Gentoo",
+      "secondaryFactor": "Biscoe",
+      "upperBound": 48.23201926002163
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "<i>N<\/i><sub>Total<\/sub> = 344. This excludes 2 observations due to missing data.<br>Interval around mean represents 99% confidence interval."
+    }
+  ],
+  "name": "containerTables_bill_length_mm",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "primaryFactor",
+        "title": "Primary Factor",
+        "type": "string"
+      },
+      {
+        "name": "secondaryFactor",
+        "title": "Secondary Factor",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "<i>N<\/i>",
+        "type": "integer"
+      },
+      {
+        "format": "dp:2",
+        "name": "mean",
+        "title": "Mean",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "lowerBound",
+        "overTitle": "99% CI for Mean Difference",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "upperBound",
+        "overTitle": "99% CI for Mean Difference",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "bill_length_mm"
+}

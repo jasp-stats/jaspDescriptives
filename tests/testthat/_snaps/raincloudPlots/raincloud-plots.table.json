@@ -1,0 +1,89 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "lower": 42,
+      "middle": 45.8,
+      "n": 167,
+      "primaryFactor": "Biscoe",
+      "upper": 48.7,
+      "ymax": 55.9,
+      "ymin": 34.5
+    },
+    {
+      "lower": 39.150000000000006,
+      "middle": 44.650000000000006,
+      "n": 124,
+      "primaryFactor": "Dream",
+      "upper": 49.849999999999994,
+      "ymax": 58,
+      "ymin": 32.1
+    },
+    {
+      "lower": 36.650000000000006,
+      "middle": 38.9,
+      "n": 51,
+      "primaryFactor": "Torgersen",
+      "upper": 41.1,
+      "ymax": 46,
+      "ymin": 33.5
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "<i>N<\/i><sub>Total<\/sub> = 344. This excludes 2 observations due to missing data."
+    }
+  ],
+  "name": "containerTables_bill_length_mm",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "primaryFactor",
+        "title": "Primary Factor",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "<i>N<\/i>",
+        "type": "integer"
+      },
+      {
+        "format": "dp:2",
+        "name": "ymin",
+        "title": "Lower Whisker",
+        "type": "number"
+      },
+      {
+        "format": "dp:2",
+        "name": "lower",
+        "title": "25th Percentile",
+        "type": "number"
+      },
+      {
+        "format": "dp:2",
+        "name": "middle",
+        "title": "Median",
+        "type": "number"
+      },
+      {
+        "format": "dp:2",
+        "name": "upper",
+        "title": "75th Percentile",
+        "type": "number"
+      },
+      {
+        "format": "dp:2",
+        "name": "ymax",
+        "title": "Upper Whisker",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "bill_length_mm"
+}
