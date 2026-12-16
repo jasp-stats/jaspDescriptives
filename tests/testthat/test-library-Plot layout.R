@@ -6,7 +6,7 @@ context("Library: Plot layout")
 test_that("jaspPlotBuilder results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- libraryExamplePath("Plot layout.jasp")
+  jaspFile <- jaspTools::examplePath("Plot layout.jasp", source = "library")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDescriptives::jaspPlotBuilder(
           data = NULL,
