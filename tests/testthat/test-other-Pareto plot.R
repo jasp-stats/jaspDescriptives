@@ -1,12 +1,12 @@
-context("Library: Pareto plot")
+context("Other: Pareto plot")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in tests/testthat/jaspfiles/other/.
 
 test_that("Descriptives (analysis 1) results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Pareto plot.jasp")
+  jaspFile <- testthat::test_path("jaspfiles", "other", "Pareto plot.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDescriptives::Descriptives(
           data = NULL,
@@ -33,7 +33,7 @@ test_that("Descriptives (analysis 1) results match", {
 test_that("Descriptives (analysis 2) results match", {
 
   # Run the R syntax of analysis 2 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "Pareto plot.jasp")
+  jaspFile <- testthat::test_path("jaspfiles", "other", "Pareto plot.jasp")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspDescriptives::Descriptives(
           data = NULL,
