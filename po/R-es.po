@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: JASP 0.9.2\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2026-11-09 02:10+0000\n"
 "Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/"
@@ -115,6 +115,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "Retardo"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Densidad"
+
+msgid "Counts"
+msgstr "Recuentos"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "Asociación %s"
@@ -346,12 +359,6 @@ msgstr "No es posible hacer el gráfico: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "No es posible hacer el gráfico: ¡No se eligió el tipo de gráfico!"
-
-msgid "Counts"
-msgstr "Recuentos"
-
-msgid "Density"
-msgstr "Densidad"
 
 msgid "No non-missing values!"
 msgstr "¡Sin valores no ausentes!"

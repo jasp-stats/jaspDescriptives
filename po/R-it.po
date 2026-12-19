@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.18.3\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2024-06-30 10:01+0000\n"
 "Last-Translator: Marco Capozzi <giammarcous@yahoo.com>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/jasp/"
@@ -103,6 +103,19 @@ msgid ""
 msgstr ""
 
 msgid "Lag"
+msgstr ""
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Densità"
+
+msgid "Counts"
+msgstr "Conteggio"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
 msgstr ""
 
 msgid "Association %s"
@@ -331,12 +344,6 @@ msgstr "Non è possibile costruire il grafico: %s"
 msgid "Plotting is not possible: No plot type selected!"
 msgstr ""
 "La rappresentazione non è possibile: Nessun tipo di grafico selezionato!"
-
-msgid "Counts"
-msgstr "Conteggio"
-
-msgid "Density"
-msgstr "Densità"
 
 msgid "No non-missing values!"
 msgstr ""

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.18.3\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2026-06-04 12:01+0000\n"
 "Last-Translator: Mert Şişmanoğlu <me@mertsismanoglu.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/jasp/"
@@ -110,6 +110,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "Gecikme"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Yoğunluk"
+
+msgid "Counts"
+msgstr "Sayımlar"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "İlişki %s"
@@ -338,12 +351,6 @@ msgstr "Grafik çizilemiyor: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "Çizim mümkün değil: Grafik türü seçilmedi!"
-
-msgid "Counts"
-msgstr "Sayımlar"
-
-msgid "Density"
-msgstr "Yoğunluk"
 
 msgid "No non-missing values!"
 msgstr "Eksik olmayan değer yok!"

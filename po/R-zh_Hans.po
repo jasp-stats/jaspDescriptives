@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.15.0\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2026-10-26 12:51+0000\n"
 "Last-Translator: Shun Wang <shuonwang@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -104,6 +104,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "滞后"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "密度"
+
+msgid "Counts"
+msgstr "计数"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "关联 %s"
@@ -326,12 +339,6 @@ msgstr "无法绘图：%s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "无法完成绘图：未选择绘图类型！"
-
-msgid "Counts"
-msgstr "计数"
-
-msgid "Density"
-msgstr "密度"
 
 msgid "No non-missing values!"
 msgstr "没有非缺失值！"

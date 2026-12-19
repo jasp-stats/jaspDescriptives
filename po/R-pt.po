@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R 3.6.1\n"
 "Report-Msgid-Bugs-To: github.com/jasp-stats/jasp-issues/issues\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2025-10-12 08:59+0000\n"
 "Last-Translator: Wendel Paulo Silvestre <wpsilvestre@ucs.br>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/jasp/"
@@ -111,6 +111,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "Atraso"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Densidade"
+
+msgid "Counts"
+msgstr "Contagens"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "Associação %s"
@@ -340,12 +353,6 @@ msgstr "A plotagem não é possível: %s"
 msgid "Plotting is not possible: No plot type selected!"
 msgstr ""
 "Não é possível efetuar a plotagem: Não foi selecionado um tipo de gráfico!"
-
-msgid "Counts"
-msgstr "Contagens"
-
-msgid "Density"
-msgstr "Densidade"
 
 msgid "No non-missing values!"
 msgstr "Sem valores não ausentes!"

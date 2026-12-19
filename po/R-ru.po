@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.15.0\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2025-04-02 18:57+0000\n"
 "Last-Translator: Иван Рудаков <riv@polygene.ru>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/jasp/"
@@ -110,6 +110,19 @@ msgid ""
 msgstr ""
 
 msgid "Lag"
+msgstr ""
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Плотность"
+
+msgid "Counts"
+msgstr "Количество"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
 msgstr ""
 
 msgid "Association %s"
@@ -342,12 +355,6 @@ msgstr "Построение графиков невозможно: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "Построение графика невозможно: Ни один тип графика не выбран!"
-
-msgid "Counts"
-msgstr "Количество"
-
-msgid "Density"
-msgstr "Плотность"
 
 msgid "No non-missing values!"
 msgstr "Нет непропущенных значений!"

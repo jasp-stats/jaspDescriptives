@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.15.0\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2025-10-28 10:02+0000\n"
 "Last-Translator: Alexandre Derreumaux <alexandre.derreumaux@gmail.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/jasp/"
@@ -110,6 +110,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "Délai"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Densité"
+
+msgid "Counts"
+msgstr "Comptes"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "Association %s"
@@ -348,12 +361,6 @@ msgstr "Traçage impossible : %s"
 msgid "Plotting is not possible: No plot type selected!"
 msgstr ""
 "Le traçage n'est pas possible : Aucun type de tracé n'a été sélectionné !"
-
-msgid "Counts"
-msgstr "Comptes"
-
-msgid "Density"
-msgstr "Densité"
 
 msgid "No non-missing values!"
 msgstr "Aucune valeur non-manquante !"

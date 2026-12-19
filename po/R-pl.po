@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.15.0\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2025-07-16 21:01+0000\n"
 "Last-Translator: Tomasz Misiuro <tomaszmisiuro@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/jasp/"
@@ -109,6 +109,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "Opóźnienie"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Gęstość"
+
+msgid "Counts"
+msgstr "Liczebności"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "Zależność %s"
@@ -339,12 +352,6 @@ msgstr "Nie można utworzyć wykresu: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "Nie można utworzyć wykresu: nie wybrano typu wykresu!"
-
-msgid "Counts"
-msgstr "Liczebności"
-
-msgid "Density"
-msgstr "Gęstość"
 
 msgid "No non-missing values!"
 msgstr "Występują wyłącznie braki danych!"

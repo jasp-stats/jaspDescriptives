@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R 3.6.1\n"
 "Report-Msgid-Bugs-To: github.com/jasp-stats/jasp-issues/issues\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2026-11-28 18:16+0000\n"
 "Last-Translator: Johannes Keyser "
 "<jokeyser@users.noreply.hosted.weblate.org>\n"
@@ -118,6 +118,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "Verzögerung"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Dichte"
+
+msgid "Counts"
+msgstr "Häufigkeiten"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "Assoziation %s"
@@ -348,12 +361,6 @@ msgstr "Abbilden nicht möglich: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "Abbilden ist nicht möglich: Kein Diagrammtyp ausgewählt!"
-
-msgid "Counts"
-msgstr "Häufigkeiten"
-
-msgid "Density"
-msgstr "Dichte"
 
 msgid "No non-missing values!"
 msgstr "Keine nicht-fehlenden Werte!"

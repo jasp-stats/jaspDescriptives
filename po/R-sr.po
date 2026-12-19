@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.19.2\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2025-12-17 23:00+0000\n"
 "Last-Translator: Marko Bojović <bojovicmarko@outlook.com>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/jasp/"
@@ -107,6 +107,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "Кашњење"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "Густина"
+
+msgid "Counts"
+msgstr "Бројеви"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "Асоцијација %s"
@@ -334,12 +347,6 @@ msgstr "Цртање није могуће: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "Цртање није могуће: Није изабрана врста графикона!"
-
-msgid "Counts"
-msgstr "Бројеви"
-
-msgid "Density"
-msgstr "Густина"
 
 msgid "No non-missing values!"
 msgstr "Нема вредности које нису недостајуће!"

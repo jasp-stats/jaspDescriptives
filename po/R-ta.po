@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.19.2\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2026-01-01 03:01+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/jasp/"
@@ -110,6 +110,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "பின்னடைவு"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "அடர்த்தி"
+
+msgid "Counts"
+msgstr "எண்ணுகிறது"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "சங்கம் %s"
@@ -337,12 +350,6 @@ msgstr "திட்டமிடல் சாத்தியமில்லை: 
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "திட்டமிடல் சாத்தியமில்லை: சூழ்ச்சி வகை எதுவும் தேர்ந்தெடுக்கப்படவில்லை!"
-
-msgid "Counts"
-msgstr "எண்ணுகிறது"
-
-msgid "Density"
-msgstr "அடர்த்தி"
 
 msgid "No non-missing values!"
 msgstr "விடுபடாத மதிப்புகள் இல்லை!"

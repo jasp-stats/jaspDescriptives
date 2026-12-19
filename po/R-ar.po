@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.98.1\n"
-"POT-Creation-Date: 2026-12-12 03:22\n"
+"POT-Creation-Date: 2026-12-19 03:17\n"
 "PO-Revision-Date: 2026-11-11 19:07+0000\n"
 "Last-Translator: Fahad Mahfouz Al-Subhi "
 "<fahadalsubhi@users.noreply.hosted.weblate.org>\n"
@@ -113,6 +113,19 @@ msgstr ""
 
 msgid "Lag"
 msgstr "الإبطاء"
+
+msgid "No complete observations"
+msgstr ""
+
+msgid "Density"
+msgstr "الكثافة"
+
+msgid "Counts"
+msgstr "الأعداد"
+
+msgid ""
+"This plot cannot be edited because it consists of multiple smaller figures."
+msgstr ""
 
 msgid "Association %s"
 msgstr "الاقتران %s"
@@ -339,12 +352,6 @@ msgstr "الرسم غير ممكن: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "لا يمكن الرسم: لم يُحدَّد نوع المخطط!"
-
-msgid "Counts"
-msgstr "الأعداد"
-
-msgid "Density"
-msgstr "الكثافة"
 
 msgid "No non-missing values!"
 msgstr "لا توجد أي قيم غير مفقودة!"
