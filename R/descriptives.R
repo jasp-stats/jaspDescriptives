@@ -349,24 +349,15 @@ DescriptivesInternal <- function(jaspResults, dataset, options) {
     }
 
     likPlots <- jaspResults[["likertPlot"]]
+    likertVars <- nonScaleVariables[!vapply(dataset[nonScaleVariables], is.numeric, logical(1))]
 
-    for (var in nonScaleVariables) {
-      # exclude non-categorical variables from dataframe
-      if (is.numeric(dataset[[var]])) {
-        if (makeSplit) {
-          for (i in seq_along(splitLevels))
-            splitDat[[i]] <- splitDat[[i]][, !names(splitDat[[i]]) %in% c(var), drop = FALSE]
-        } else {
-          dataset <- dataset[, !names(dataset) %in% c(var), drop = FALSE]
-        }
-      }
-    }
-
-    if (makeSplit) {
+    if (length(likertVars) == 0L) {
+      jaspResults[["likertPlot"]] <- NULL
+    } else if (makeSplit) {
       for (i in seq_along(splitLevels))
-        likPlots[[splitLevels[i]]] <- .descriptivesLikertPlots(splitDat[[i]], splitLevels[i], options)
+        likPlots[[splitLevels[i]]] <- .descriptivesLikertPlots(splitDat[[i]][, likertVars, drop = FALSE], splitLevels[i], options)
     } else {
-      jaspResults[["likertPlot"]] <- .descriptivesLikertPlots(dataset, gettext("Likert Plots"), options)
+      jaspResults[["likertPlot"]] <- .descriptivesLikertPlots(dataset[, likertVars, drop = FALSE], gettext("Likert Plots"), options)
     }
   }
 
@@ -1456,10 +1447,18 @@ DescriptivesInternal <- function(jaspResults, dataset, options) {
 
 .descriptivesHistogram <- function(variable, binWidthType, numberOfBins) {
   if (binWidthType == "doane") { # https://en.wikipedia.org/wiki/Histogram#Doane's_formula
-    sigma.g1 <- sqrt((6 * (length(variable) - 2)) / ((length(variable) + 1) * (length(variable) + 3)))
-    g1 <- mean(abs(variable)^3)
-    k <- 1 + log2(length(variable)) + log2(1 + (g1 / sigma.g1))
-    binWidthType <- k
+    n <- length(variable)
+    if (n <= 2L) {
+      binWidthType <- 1 + log2(max(n, 1L))
+    } else if (diff(range(variable)) == 0) {
+      binWidthType <- 1 + log2(n)
+    } else {
+      sigma.g1 <- sqrt((6 * (n - 2)) / ((n + 1) * (n + 3)))
+      centered <- variable - mean(variable)
+      m2 <- mean(centered^2)
+      g1 <- if (m2 == 0) 0 else abs(mean((centered / sqrt(m2))^3))
+      binWidthType <- 1 + log2(n) + log2(1 + (g1 / sigma.g1))
+    }
   } else if (binWidthType == "fd" && nclass.FD(variable) > 10000) { # FD-method will produce extreme number of bins and crash ggplot, mention this in footnote
     binWidthType <- 10000
   } else if (binWidthType == "manual") {
@@ -1738,6 +1737,8 @@ DescriptivesInternal <- function(jaspResults, dataset, options) {
   if (re[length(re)] < (n - 1)) {
     posic <- c(posic, re[length(re)])
   }
+  # diff(fn$y)[k] = fn$y[k + 1] - fn$y[k], so the local maximum sits at k + 1
+  posic <- posic + 1L
   posic <- posic[fn$x[posic] > lowsup]
   posic <- posic[fn$x[posic] < uppsup]
   num  <- length(posic)
