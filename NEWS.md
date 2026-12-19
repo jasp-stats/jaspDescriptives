@@ -16,6 +16,9 @@
 
 # jaspDescriptives (development version)
 
+* Fixed continuous kernel-density mode calculation being off by one density grid point.
+* Fixed Doane histogram bin-width calculation to use absolute standardized skewness and handle constant or very small samples (`n <= 2`).
+* Fixed Likert plots to include only non-scale variables selected in `variables`, excluding scale and auxiliary variables (such as `paretoAddCountVariable`).
 * Fixed moving-average confidence bands in time-series autocorrelation plots to use only preceding positive lags. Showing zero lag no longer changes the bands at other lags.
 * Time Series Descriptives autocorrelation plots offer two missing-observation choices: exclude cases listwise (default) or use the longest complete segment. Listwise exclusion adds a note explaining that retained observations are treated as consecutive steps and internal gaps are ignored; the data and other outputs are unchanged.
 * Time Series Descriptives uses Time to order whole observations without adding rows for gaps. Unusable or ambiguous Time falls back to spreadsheet row order with a warning; numeric Time filters accept negative values and decimals.

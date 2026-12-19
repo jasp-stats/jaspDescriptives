@@ -37,14 +37,14 @@ test_that("Main table results match", {
 
   jaspTools::expect_equal_tables(table,
                                  list(1.89652072756094, 0, 3.356094448, -0.120135614827586, -0.2223981035,
-                                      -2.336742886, 0, -0.67267746847303, 0.00342000811150064, 5.692837334,
+                                      -2.336742886, 0, -0.672440262484571, 0.00342000811150064, 5.692837334,
                                       0.933547444665698, 0.885861572513177, 1.10575982846952, 0.618135836828014,
                                       0.145193378675912, 0.313719932561217, -6.96786566, 58, "contNormal",
                                       1.22270479825695, -0.8465404722, -0.6015855064, 0.189093977,
                                       0.5121792992, -2.12776693668, -1.6743740472, -1.38430134284,
                                       -0.77748184225, -0.2223981035, 0.38502497975, 0.972132667292966,
                                       1, 2.179421126, -0.283499835571429, -0.405769511, -3.023963827,
-                                      0, -0.508121519370532, 0.401705854633909, 5.203384953, 0.972586424088514,
+                                      0, -0.507889805014607, 0.401705854633909, 5.203384953, 0.972586424088514,
                                       0.166587887409046, 0.994612407217046, 0.716632727345669, 0.15347202634745,
                                       0.365360605557062, -11.906993094, 42, "contNormal", 0.989253840590086,
                                       -0.9755913562, -0.5800195022, -0.2167812726, 0.521794901, -1.89726255948,
@@ -505,7 +505,7 @@ test_that("mode has mixed column", {
 
   testthat::expect_true(!is.null(formats[[1]]))             # "sf:4;dp:3", but not null is fine
   testthat::expect_true(all(sapply(formats[2:4], is.null))) # other columns should be null
-  testthat::expect_equal(values, list(-0.610455634204076, "0", "f", "1"), tolerance = 1e-6)
+  testthat::expect_equal(values, list(-0.610201827717819, "0", "f", "1"), tolerance = 1e-6)
 
 })
 
@@ -544,5 +544,94 @@ test_that("minimum and maximum return correctly show labels (not values) for ord
 
   jaspTools::expect_snapshot_table(snapshotTableNode, "minimum-and-maximum-return-correctly-show-labels-not-values-for-ordinals-stats-2")
 
+})
+
+test_that("Likert plots exclude scale and auxiliary variables", {
+  dt <- data.frame(
+    Breakdown = factor(c("i", "o", "a", "c", "y", "i", "o", "a", "c", "y")),
+    Count = factor(c("1", "2", "1", "2", "1", "2", "1", "2", "1", "2")),
+    Score = c(1, 2, 3, 4, 5, 1, 2, 3, 4, 5),
+    Split = factor(rep(c("A", "B"), each = 5))
+  )
+
+  options <- jaspTools::analysisOptions("Descriptives")
+  options$variables <- c("Breakdown", "Score")
+  options$variables.types <- c("nominal", "scale")
+  options$paretoAddCountVariable <- "Count"
+  options$paretoAddCountVariable.types <- "ordinal"
+  options$likertPlot <- TRUE
+  options$likertPlotAssumeVariablesSameLevel <- FALSE
+  options$correlationPlots <- FALSE
+
+  resNoSplit <- jaspTools::runAnalysis("Descriptives", dt, options)
+  expect_identical(names(resNoSplit[["results"]][["likertPlot"]][["collection"]]), "likertPlot_Breakdown")
+
+  options$splitBy <- "Split"
+  options$splitBy.types <- "nominal"
+  resSplit <- jaspTools::runAnalysis("Descriptives", dt, options)
+  expect_identical(
+    names(resSplit[["results"]][["likertPlot"]][["collection"]][["likertPlot_A"]][["collection"]]),
+    "likertPlot_A_Breakdown"
+  )
+  expect_identical(
+    names(resSplit[["results"]][["likertPlot"]][["collection"]][["likertPlot_B"]][["collection"]]),
+    "likertPlot_B_Breakdown"
+  )
+
+  options$splitBy <- ""
+  options$variables <- "Score"
+  options$variables.types <- "scale"
+  resScaleOnly <- jaspTools::runAnalysis("Descriptives", dt, options)
+  expect_null(resScaleOnly[["results"]][["likertPlot"]])
+})
+
+test_that("Doane histogram bin width uses absolute standardized skewness and handles edge cases", {
+  withr::local_seed(1)
+  x <- rexp(100)
+  h <- jaspDescriptives:::.descriptivesHistogram(x, "doane", NA)
+  hShift <- jaspDescriptives:::.descriptivesHistogram(x + 100, "doane", NA)
+  hScale <- jaspDescriptives:::.descriptivesHistogram(x * 100, "doane", NA)
+  hNeg <- jaspDescriptives:::.descriptivesHistogram(-x, "doane", NA)
+
+  expect_equal(length(hShift$breaks), length(h$breaks))
+  expect_equal(length(hScale$breaks), length(h$breaks))
+  expect_equal(length(hNeg$breaks), length(h$breaks))
+
+  n <- length(x)
+  centered <- x - mean(x)
+  g1 <- abs(mean((centered / sqrt(mean(centered^2)))^3))
+  sigmaG1 <- sqrt((6 * (n - 2)) / ((n + 1) * (n + 3)))
+  kExpected <- 1 + log2(n) + log2(1 + (g1 / sigmaG1))
+  hExpected <- hist(x, plot = FALSE, breaks = kExpected)
+  expect_equal(h$breaks, hExpected$breaks)
+
+  expect_true(all(is.finite(jaspDescriptives:::.descriptivesHistogram(rep(10, 20), "doane", NA)$breaks)))
+  expect_true(all(is.finite(jaspDescriptives:::.descriptivesHistogram(rep(0.1, 20), "doane", NA)$breaks)))
+  expect_true(all(is.finite(jaspDescriptives:::.descriptivesHistogram(c(1, 2), "doane", NA)$breaks)))
+  expect_true(all(is.finite(jaspDescriptives:::.descriptivesHistogram(5, "doane", NA)$breaks)))
+})
+
+test_that("Continuous KDE mode indexes exact local maxima", {
+  withr::local_seed(42)
+  samples <- list(
+    seq5 = 1:5,
+    normal = rnorm(100),
+    bimodal = c(rnorm(200, -5, 1), rnorm(200, 5, 1))
+  )
+
+  for (nm in names(samples)) {
+    x <- samples[[nm]]
+    fn <- stats::density(x, bw = stats::bw.nrd0(x), n = 2^15)
+    res <- jaspDescriptives:::.descriptivesComputeModeContinuous(x)
+    expect_identical(res[["xValues"]][which.max(res[["yValues"]])], fn[["x"]][which.max(fn[["y"]])])
+    expect_identical(res[["yValues"]][which.max(res[["yValues"]])], max(fn[["y"]]))
+  }
+
+  bimodalFn <- stats::density(samples[["bimodal"]], bw = stats::bw.nrd0(samples[["bimodal"]]), n = 2^15)
+  bimodalRes <- jaspDescriptives:::.descriptivesComputeModeContinuous(samples[["bimodal"]])
+  expect_identical(bimodalRes[["numModes"]], 2L)
+  idx <- match(bimodalRes[["xValues"]], bimodalFn[["x"]])
+  expect_true(all(bimodalFn[["y"]][idx] >= bimodalFn[["y"]][idx - 1L]))
+  expect_true(all(bimodalFn[["y"]][idx] >= bimodalFn[["y"]][idx + 1L]))
 })
 
