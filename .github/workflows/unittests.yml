@@ -3,9 +3,9 @@ on:
   push:
     branches:
       - master
-    paths: ['**.R', 'tests/**', '**.Rd', '**.c', '**.cpp', '**.h', '**.hpp', 'DESCRIPTION', 'NAMESPACE', 'MAKEVARS', 'MAKEVARS.win', '**.yml', 'renv.lock']
+    paths: ['**.R', '**.qml', '**.js', 'tests/**', '**.Rd', '**.c', '**.cpp', '**.h', '**.hpp', 'DESCRIPTION', 'NAMESPACE', 'MAKEVARS', 'MAKEVARS.win', '**.yml', 'renv.lock']
   pull_request:
-    paths: ['**.R', 'tests/**', '**.Rd', '**.c', '**.cpp', '**.h', '**.hpp', 'DESCRIPTION', 'NAMESPACE', 'MAKEVARS', 'MAKEVARS.win', 'renv.lock']
+    paths: ['**.R', '**.qml', '**.js', 'tests/**', '**.Rd', '**.c', '**.cpp', '**.h', '**.hpp', 'DESCRIPTION', 'NAMESPACE', 'MAKEVARS', 'MAKEVARS.win', 'renv.lock', '**.yml']
   # Sunday night (UTC)
   schedule:
     - cron: '13 22 * * 0'
@@ -22,7 +22,7 @@ name: unit-tests
 jobs:
 
   unit-tests:
-    uses: jasp-stats/jasp-actions/.github/workflows/unittests.yml@master
+    uses: jasp-stats/jasp-actions/.github/workflows/unittests.yml@v1
     with:
       needs_JAGS: false
       # JASP development with jaspSyntax development on macOS, Windows and Ubuntu, and once the
