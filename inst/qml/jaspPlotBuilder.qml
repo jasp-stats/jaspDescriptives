@@ -382,17 +382,20 @@ TabView {
 
 				Group {
 					DoubleField {
-						info: "A small “jitter” is added to the individual data points displayed to prevent overlaps. Here you can adjust the height of the jitter."
+						info: qsTr("Moves each individual data point up or down by a random amount, at most this value, to prevent overlaps. "
+								  + "The amount is in the units of the variable on the vertical axis, so any value above 0 changes where the points are drawn relative to their observed values. "
+								  + "Only use it when the vertical axis has few distinct values (e.g., a categorical variable).")
 						name: "jitterhPlotBuilder"
 						id: jitterhPlotBuilder
 						label: qsTr("Jitter height")
-						value: 0.3
+						value: 0
 						min: 0
 						max: 10
 					}
 
 					DoubleField {
-						info: "A small “jitter” is added to the individual data points displayed to prevent overlaps. Here you can adjust the width of the jitter."
+						info: qsTr("Moves each individual data point sideways by a random amount to prevent overlaps of points with the same value. "
+								  + "Not applied when the variable on the horizontal axis is continuous: then the points are drawn at their observed values.")
 						name: "jitterwPlotBuilder"
 						id: jitterwPlotBuilder
 						label: qsTr("Jitter width")
@@ -418,7 +421,8 @@ TabView {
 						label: qsTr("Dodge")
 						info: qsTr("Adjusts the horizontal “dodge” spacing between subgroup geometric elements. "
 								  + "Only takes effect when a grouping variable is mapped (e.g., male vs. female within each species). "
-								  + "A value of 0 overlays the elements; higher values push the subgroups farther apart")
+								  + "A value of 0 overlays the elements; higher values push the subgroups farther apart. "
+								  + "Not applied when the variable on the horizontal axis is continuous.")
 						id: pointDodgePlotBuilder
 						defaultValue: 0.8
 					}

@@ -16,6 +16,7 @@
 
 # jaspDescriptives (development version)
 
+* Plot Builder: individual data points are drawn at their observed values by default. Jitter height now defaults to 0 (it moved every point up to 0.3 units of the y variable), a continuous x is no longer dodged or jittered sideways, and the jitter fields also apply when Dodge is 0 ([Issue #4760](https://github.com/jasp-stats/jasp-issues/issues/4760)).
 * Fixed moving-average confidence bands in time-series autocorrelation plots to use only preceding positive lags. Showing zero lag no longer changes the bands at other lags.
 * Time Series Descriptives autocorrelation plots offer two missing-observation choices: exclude cases listwise (default) or use the longest complete segment. Listwise exclusion adds a note explaining that retained observations are treated as consecutive steps and internal gaps are ignored; the data and other outputs are unchanged.
 * Time Series Descriptives uses Time to order whole observations without adding rows for gaps. Unusable or ambiguous Time falls back to spreadsheet row order with a warning; numeric Time filters accept negative values and decimals.
