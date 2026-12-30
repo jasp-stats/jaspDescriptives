@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.98.1\n"
 "POT-Creation-Date: 2026-12-19 03:17\n"
-"PO-Revision-Date: 2026-12-30 18:22+0000\n"
+"PO-Revision-Date: 2026-12-30 18:23+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -15,96 +15,102 @@ msgstr ""
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Time Series Plot"
-msgstr ""
+msgstr "Tidsseriediagram"
 
 msgid "Lag Plot"
-msgstr ""
+msgstr "Fördröjningsdiagram"
 
 msgid ""
 "The specified lag, %1$s, is too large given the %2$s observations in the "
 "data. Please choose a smaller lag."
 msgstr ""
+"Den angivna fördröjningen, %1$s, är för stor med tanke på att data "
+"innehåller %2$s observationer. Välj en mindre fördröjning."
 
 msgid "Autocorrelation Function"
-msgstr ""
+msgstr "Autokorrelationsfunktion"
 
 msgid "Partial Autocorrelation Function"
-msgstr ""
+msgstr "Partiell autokorrelationsfunktion"
 
 msgid "Descriptive Statistics"
-msgstr ""
+msgstr "Beskrivande statistik"
 
 msgid "Valid"
-msgstr ""
+msgstr "Giltiga"
 
 msgid "Missing"
-msgstr ""
+msgstr "Bortfall"
 
 msgid "Mean"
 msgstr "Medelvärde"
 
 msgid "Std. Deviation"
-msgstr ""
+msgstr "Standardavvikelse"
 
 msgid "Variance"
-msgstr ""
+msgstr "Varians"
 
 msgid "Range"
-msgstr ""
+msgstr "Variationsbredd"
 
 msgid "Minimum"
-msgstr ""
+msgstr "Minimum"
 
 msgid "Maximum"
-msgstr ""
+msgstr "Maximum"
 
 msgid "Start"
-msgstr ""
+msgstr "Start"
 
 msgid "End"
-msgstr ""
+msgstr "Slut"
 
 msgid "Lag 1 Autocorrelation"
-msgstr ""
+msgstr "Autokorrelation vid fördröjning 1"
 
 msgid "The time series data should be equally-spaced."
-msgstr ""
+msgstr "Tidsseriens observationer ska ha lika långa tidsintervall mellan sig."
 
 msgid "The time variable should have unique values only."
-msgstr ""
+msgstr "Tidsvariabeln får endast innehålla unika värden."
 
 msgid ""
 "The 'Time' variable has a date-like format, please filter by date instead."
-msgstr ""
+msgstr "Variabeln ”Tid” har ett datumformat. Filtrera efter datum i stället."
 
 msgid ""
 "The 'Time' variable is not in a date-like format (e.g., yyyy-mm-dd "
 "hh:mm:ss). Try to filter by time index instead."
 msgstr ""
+"Variabeln ”Tid” har inte ett datumformat (t.ex. yyyy-mm-dd hh:mm:ss). Prova "
+"att filtrera efter tidsindex i stället."
 
 msgid "'Start' must be in a date-like format (e.g., yyyy-mm-dd hh:mm:ss)."
-msgstr ""
+msgstr "”Start” måste ha ett datumformat (t.ex. yyyy-mm-dd hh:mm:ss)."
 
 msgid "The 'Start' value of the filter should be before last observation."
-msgstr ""
+msgstr "Filtrets startvärde måste ligga före den sista observationen."
 
 msgid "'End' must be in a date-like format (e.g., yyyy-mm-dd hh:mm:ss)."
-msgstr ""
+msgstr "”Slut” måste ha ett datumformat (t.ex. yyyy-mm-dd hh:mm:ss)."
 
 msgid ""
 "The 'End' value of the filter should be larger/later than the 'Start' value."
-msgstr ""
+msgstr "Filtrets slutvärde måste vara större eller senare än startvärdet."
 
 msgid ""
 "Autocorrelation could not be calculated for the selected observations. "
 "Select a longer complete range with varying values."
 msgstr ""
+"Autokorrelationen kunde inte beräknas för de valda observationerna. Välj ett "
+"längre fullständigt intervall med varierande värden."
 
 msgid "Lag"
-msgstr ""
+msgstr "Fördröjning"
 
 msgid "No complete observations"
-msgstr ""
+msgstr "Inga fullständiga observationer"
 
 msgid "Density"
 msgstr "Täthet"
@@ -119,72 +125,74 @@ msgstr ""
 "figurer."
 
 msgid "Association %s"
-msgstr ""
+msgstr "Samband %s"
 
 msgid "Frequency Tables"
-msgstr ""
+msgstr "Frekvenstabeller"
 
 msgid "Correlation plots"
-msgstr ""
+msgstr "Korrelationsdiagram"
 
 msgid "Correlation plot"
-msgstr ""
+msgstr "Korrelationsdiagram"
 
 msgid "Distribution Plots"
-msgstr ""
+msgstr "Fördelningsdiagram"
 
 msgid "Boxplots"
-msgstr ""
+msgstr "Lådagram"
 
 msgid "Q-Q Plots"
 msgstr "Q–Q-diagram"
 
 msgid "Q-Q Plot"
-msgstr ""
+msgstr "Q–Q-diagram"
 
 msgid "Plotting is not possible: Variable only contains NA!"
-msgstr ""
+msgstr "Det går inte att skapa diagrammet: Variabeln innehåller endast NA!"
 
 msgid "Pie charts"
-msgstr ""
+msgstr "Cirkeldiagram"
 
 msgid "Stem and Leaf"
-msgstr ""
+msgstr "Stam-blad-diagram"
 
 msgid "Scatter Plots"
-msgstr ""
+msgstr "Spridningsdiagram"
 
 msgid "Interval plots"
-msgstr ""
+msgstr "Intervalldiagram"
 
 msgid "Dot Plots"
-msgstr ""
+msgstr "Punktdiagram"
 
 msgid "Heatmaps"
-msgstr ""
+msgstr "Värmekartor"
 
 msgid "Pareto Plots"
-msgstr ""
+msgstr "Paretodiagram"
 
 msgid "Frequency Plots"
-msgstr ""
+msgstr "Frekvensdiagram"
 
 msgid "Likert Plots"
-msgstr ""
+msgstr "Likertdiagram"
 
 msgid ""
 "Excluded %1$i rows from the analysis that correspond to the missing values "
 "of the split-by variable %2$s"
 msgstr ""
+"%1$i rader med saknade värden i grupperingsvariabeln %2$s uteslöts ur "
+"analysen"
 
 msgid "%s%% Confidence Interval Mean"
-msgstr ""
+msgstr "%s %% konfidensintervall för medelvärdet"
 
 msgid "%s%% Confidence Interval Std. Dev."
-msgstr ""
+msgstr "%s %% konfidensintervall för standardavvikelsen"
 
 msgid "%s%% Confidence Interval Variance"
-msgstr ""
+msgstr "%s %% konfidensintervall för variansen"
 
 msgid "Upper"
 msgstr "Övre"
@@ -193,308 +201,345 @@ msgid "Lower"
 msgstr "Nedre"
 
 msgid "%s%% CI A. Mean Upper"
-msgstr ""
+msgstr "%s %% KI för aritm. medelv., övre"
 
 msgid "%s%% CI A. Mean Lower"
-msgstr ""
+msgstr "%s %% KI för aritm. medelv., nedre"
 
 msgid "%s%% CI Std. Dev. Upper"
-msgstr ""
+msgstr "%s %% KI för standardavv., övre"
 
 msgid "%s%% CI Std. Dev. Lower"
-msgstr ""
+msgstr "%s %% KI för standardavv., nedre"
 
 msgid "%s%% CI Variance Upper"
-msgstr ""
+msgstr "%s %% KI för varians, övre"
 
 msgid "%s%% CI Variance Lower"
-msgstr ""
+msgstr "%s %% KI för varians, nedre"
 
 msgid "Mode"
-msgstr ""
+msgstr "Typvärde"
 
 msgid "Median"
-msgstr ""
+msgstr "Median"
 
 msgid "Mean (arithmetic)"
-msgstr ""
+msgstr "Medelvärde (aritmetiskt)"
 
 msgid "Std. Error of A. Mean"
-msgstr ""
+msgstr "Standardfel för aritmetiskt medelvärde"
 
 msgid "Mean (geometric)"
-msgstr ""
+msgstr "Medelvärde (geometriskt)"
 
 msgid "Mean (harmonic)"
-msgstr ""
+msgstr "Medelvärde (harmoniskt)"
 
 msgid "Coefficient of variation"
 msgstr "Variationskoefficient"
 
 msgid "MAD"
-msgstr ""
+msgstr "MAD"
 
 msgid "MAD robust"
-msgstr ""
+msgstr "Robust MAD"
 
 msgid "IQR"
-msgstr ""
+msgstr "Kvartilavstånd"
 
 msgid "Skewness"
-msgstr ""
+msgstr "Skevhet"
 
 msgid "Std. Error of Skewness"
-msgstr ""
+msgstr "Standardfel för skevhet"
 
 msgid "Kurtosis"
-msgstr ""
+msgstr "Toppighet"
 
 msgid "Std. Error of Kurtosis"
-msgstr ""
+msgstr "Standardfel för toppighet"
 
 msgid "Shapiro-Wilk"
-msgstr ""
+msgstr "Shapiro–Wilk"
 
 msgid "P-value of Shapiro-Wilk"
-msgstr ""
+msgstr "p-värde för Shapiro–Wilk"
 
 msgid "25th percentile"
-msgstr ""
+msgstr "25:e percentilen"
 
 msgid "50th percentile"
-msgstr ""
+msgstr "50:e percentilen"
 
 msgid "75th percentile"
-msgstr ""
+msgstr "75:e percentilen"
 
 msgid "%gth percentile"
-msgstr ""
+msgstr "Percentil %g"
 
 msgid "Error in Percentiles, all values should >=0 and <=100"
-msgstr ""
+msgstr "Fel i percentilerna: alla värden måste vara >=0 och <=100"
 
 msgid "Sum"
-msgstr ""
+msgstr "Summa"
 
 msgid "All values are identical"
-msgstr ""
+msgstr "Alla värden är identiska"
 
 msgid ""
 "Infimum (minimum) of an empty set is %1$s, supremum (maximum) of an empty "
 "set is %2$s."
 msgstr ""
+"Infimum (minimum) för en tom mängd är %1$s och supremum (maximum) för en tom "
+"mängd är %2$s."
 
 msgid ""
 "Geometric and harmonic means are defined only for strictly positive "
 "variables, but the data contain some non-positive values."
 msgstr ""
+"Geometriska och harmoniska medelvärden är endast definierade för strikt "
+"positiva variabler men data innehåller vissa icke-positiva värden."
 
 msgid ""
 "For ordinal variables, quantile type 3 was used because the selected type is "
 "not supported."
 msgstr ""
+"För ordinalvariabler användes kvantiltyp 3 eftersom den valda typen inte "
+"stöds."
 
 msgid "Multiple modes were detected in %s."
-msgstr ""
+msgstr "Flera typvärden upptäcktes i %s."
 
 msgid ""
 "For nominal and ordinal data, only the first of the tied modes is reported."
 msgstr ""
+"För nominal- och ordinaldata redovisas endast det första av de lika vanliga "
+"typvärdena."
 
 msgid ""
 "For scale data, the mode corresponding to the highest estimated density is "
 "reported."
 msgstr ""
+"För skaldata redovisas det typvärde som motsvarar den högsta skattade "
+"tätheten."
 
 msgid "We recommend visualizing the data to check for multimodality."
 msgstr ""
+"Vi rekommenderar att du visualiserar data för att kontrollera om "
+"fördelningen har flera typvärden."
 
 msgid "Total"
-msgstr ""
+msgstr "Totalt"
 
 msgid "All variables have more than %1$s distinct values"
-msgstr ""
+msgstr "Alla variabler har fler än %1$s distinkta värden"
 
 msgid "Frequencies"
-msgstr ""
+msgstr "Frekvenser"
 
 msgid "Frequencies for %s"
-msgstr ""
+msgstr "Frekvenser för %s"
 
 msgid "Frequency"
-msgstr ""
+msgstr "Frekvens"
 
 msgid "Percent"
-msgstr ""
+msgstr "Procent"
 
 msgid "Valid Percent"
-msgstr ""
+msgstr "Procent av giltiga"
 
 msgid "Cumulative Percent"
-msgstr ""
+msgstr "Kumulativ procent"
 
 msgid "Plotting not possible: %s"
-msgstr ""
+msgstr "Det går inte att skapa diagrammet: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
-msgstr ""
+msgstr "Det går inte att skapa diagrammet: Ingen diagramtyp har valts!"
 
 msgid "No non-missing values!"
-msgstr ""
+msgstr "Inga observerade värden!"
 
 msgid ""
 "Association cannot be computed due to missing values. Try a different 'Use' "
 "setting."
 msgstr ""
+"Sambandet kan inte beräknas på grund av saknade värden. Prova en annan "
+"inställning för ”Använd”."
 
 msgid ""
 "Some associations cannot be computed due to missing values. Try a different "
 "'Use' setting."
 msgstr ""
+"Vissa samband kan inte beräknas på grund av saknade värden. Prova en annan "
+"inställning för ”Använd”."
 
 msgid ""
 "Plotting not possible: Variable '%s' has fewer than 2 valid (non-missing) "
 "observations."
 msgstr ""
+"Det går inte att skapa diagrammet: Variabeln ”%s” har färre än 2 giltiga "
+"observationer (utan bortfall)."
 
 msgid "Stem"
-msgstr ""
+msgstr "Stam"
 
 msgid "Leaf"
-msgstr ""
+msgstr "Blad"
 
 msgid ""
 "A stem and leaf table could not be made because there are fewer than 2 non-"
 "missing observations"
 msgstr ""
+"En stam-blad-tabell kunde inte skapas eftersom det finns färre än 2 "
+"observationer utan bortfall"
 
 msgid "The decimal point is at the |"
-msgstr ""
+msgstr "Decimaltecknet finns vid |"
 
 msgid ""
 "There must be a unique value per combination of levels of horizontal and "
 "vertical axis!"
 msgstr ""
+"Varje kombination av nivåer på den horisontella och vertikala axeln måste ha "
+"ett unikt värde!"
 
 msgid "All categorical variables must have the same number of levels!"
-msgstr ""
+msgstr "Alla kategoriska variabler måste ha samma antal nivåer!"
 
 msgid "Items must have 2 or more levels!"
-msgstr ""
+msgstr "Variablerna måste ha minst 2 nivåer!"
 
 msgid ""
 "The variable used for counts must be different from the variable used for "
 "categories."
-msgstr ""
+msgstr "Variabeln för antal måste skilja sig från variabeln för kategorier."
 
 msgid "Percentage (%%)"
-msgstr ""
+msgstr "Procent (%%)"
 
 msgid "Levels within variable require at least two or more data points!"
-msgstr ""
+msgstr "Nivåerna inom variabeln kräver minst två datapunkter!"
 
 msgid ""
 "Please assign a variable to every RM factor (defined in Repeated Measures "
 "Factors) within Repeated Measures Cells."
 msgstr ""
+"Tilldela en variabel till varje faktor för upprepade mätningar (definierad "
+"under Faktorer för upprepade mätningar) i Celler för upprepade mätningar."
 
 msgid "Plots"
-msgstr ""
+msgstr "Diagram"
 
 msgid "Available Plot IDs"
-msgstr ""
+msgstr "Tillgängliga diagram-ID:n"
 
 msgid "Plot Grid"
-msgstr ""
+msgstr "Diagramrutnät"
 
 msgid "Raincloud Plots"
 msgstr "Regnmolnsdiagram"
 
 msgid "Not shown are %s observations due to missing data."
-msgstr ""
+msgstr "%s observationer visas inte på grund av saknade data."
 
 msgid "Interval around mean is custom."
-msgstr ""
+msgstr "Intervallet kring medelvärdet är anpassat."
 
 msgid ""
 "<span style = 'color: darkorange'>Error with custom interval: Specified "
 "number of clouds does not match clouds in plot.</span>"
 msgstr ""
+"<span style = 'color: darkorange'>Fel i det anpassade intervallet: Det "
+"angivna antalet moln stämmer inte med antalet moln i diagrammet.</span>"
 
 msgid "Interval around mean represents ± 1 standard error"
-msgstr ""
+msgstr "Intervallet kring medelvärdet motsvarar ± 1 standardfel"
 
 msgid "Interval around mean represents ± 1 standard deviation"
-msgstr ""
+msgstr "Intervallet kring medelvärdet motsvarar ± 1 standardavvikelse"
 
 msgid "Interval around mean represents %d%% confidence interval."
-msgstr ""
+msgstr "Intervallet kring medelvärdet motsvarar ett %d %% konfidensintervall."
 
 msgid "Points are slightly jittered from their true values."
-msgstr ""
+msgstr "Punkterna har förskjutits något slumpmässigt från sina faktiska värden."
 
 msgid ""
 "<span style = 'color: darkorange'> Warning! Some data is not "
 "shown<br>because it lies outside of the interval set by the custom axis "
 "limits.</span>"
 msgstr ""
+"<span style = 'color: darkorange'> Varning! Vissa data visas inte<br>"
+"eftersom de ligger utanför intervallet som anges av de anpassade "
+"axelgränserna.</span>"
 
 msgid ""
 "<span style = 'color: darkorange'> Error with custom orientation: Specified "
 "number of clouds does not match clouds in plot.<br>Reverted to default all "
 "'R'. Point nudge set to 0.</span>"
 msgstr ""
+"<span style = 'color: darkorange'> Fel i den anpassade riktningen: Det "
+"angivna antalet moln stämmer inte med antalet moln i diagrammet.<br>Återgick "
+"till standardvärdet ”R” för alla. Punkternas förskjutning sattes till 0.</"
+"span>"
 
 msgid ""
 "<span style = 'color: darkorange'> Error with custom color: Specified number "
 "of clouds does not match clouds in plot.<br>Ignoring custom color input.</"
 "span>"
 msgstr ""
+"<span style = 'color: darkorange'> Fel i den anpassade färgen: Det angivna "
+"antalet moln stämmer inte med antalet moln i diagrammet.<br>Den anpassade "
+"färgen ignoreras.</span>"
 
 msgid "Statistics"
-msgstr ""
+msgstr "Statistik"
 
 msgid "Primary Factor"
-msgstr ""
+msgstr "Primär faktor"
 
 msgid "Secondary Factor"
-msgstr ""
+msgstr "Sekundär faktor"
 
 msgid "<i>N</i>"
-msgstr ""
+msgstr "<i>N</i>"
 
 msgid "Lower Whisker"
-msgstr ""
+msgstr "Nedre spröt"
 
 msgid "25th Percentile"
-msgstr ""
+msgstr "25:e percentilen"
 
 msgid "75th Percentile"
-msgstr ""
+msgstr "75:e percentilen"
 
 msgid "Upper Whisker"
-msgstr ""
+msgstr "Övre spröt"
 
 msgid "%s%% CI for Mean Difference"
-msgstr ""
+msgstr "%s %% KI för medelvärdesskillnaden"
 
 msgid "Standard Error"
-msgstr ""
+msgstr "Standardfel"
 
 msgid "Standard Deviation"
-msgstr ""
+msgstr "Standardavvikelse"
 
 msgid "<i>N</i><sub>Total</sub> = %s."
-msgstr ""
+msgstr "<i>N</i><sub>Totalt</sub> = %s."
 
 msgid "This excludes %s observations due to missing data."
-msgstr ""
+msgstr "Detta utesluter %s observationer på grund av saknade data."
 
 msgid "<br>Interval around mean is custom."
-msgstr ""
+msgstr "<br>Intervallet kring medelvärdet är anpassat."
 
 msgid "<br>Interval around mean represents %d%% confidence interval."
 msgstr ""
+"<br>Intervallet kring medelvärdet motsvarar ett %d %% konfidensintervall."
 
 msgid ""
 "Warning: Time could represent decimal numbers or year.month dates, giving "
@@ -503,6 +548,11 @@ msgid ""
 "or dates in year-month-day order (YYYY-MM-DD). Leave Time empty to use "
 "spreadsheet row order."
 msgstr ""
+"Varning: Tid kan innehålla decimaltal eller datum i formatet år.månad, "
+"vilket kan ge motstridig ordning eller lika värden. Tid ignorerades och "
+"analysen använde kalkylbladets radordning. Använd en numerisk variabel "
+"(Skala) för decimalindex eller datum i ordningen år-månad-dag (YYYY-MM-DD). "
+"Lämna Tid tomt för att använda kalkylbladets radordning."
 
 msgid ""
 "Warning: Time contains missing or non-finite values. Time was ignored, and "
@@ -510,6 +560,10 @@ msgid ""
 "or one containing complete, unambiguous dates, or leave Time empty to use "
 "spreadsheet row order."
 msgstr ""
+"Varning: Tid innehåller saknade eller icke-finita värden. Tid ignorerades "
+"och analysen använde kalkylbladets radordning. Välj en fullständig numerisk "
+"variabel eller en variabel med fullständiga, entydiga datum. Du kan också "
+"lämna Tid tomt för att använda kalkylbladets radordning."
 
 msgid ""
 "Warning: Time contains inconsistent day/month ordering. Time was ignored, "
@@ -517,6 +571,10 @@ msgid ""
 "order (YYYY-MM-DD), for example 2020-10-01 for 1 October 2020, or leave Time "
 "empty to use spreadsheet row order."
 msgstr ""
+"Varning: Tid innehåller en inkonsekvent ordning för dag och månad. Tid "
+"ignorerades och analysen använde kalkylbladets radordning. Använd datum i "
+"ordningen år-månad-dag (YYYY-MM-DD), till exempel 2020-10-01 för 1 oktober "
+"2020, eller lämna Tid tomt för att använda kalkylbladets radordning."
 
 msgid ""
 "Warning: The date format in Time is ambiguous. Time was ignored, and the "
@@ -524,6 +582,10 @@ msgid ""
 "MM-DD), for example 2020-10-01 for 1 October 2020, or leave Time empty to "
 "use spreadsheet row order."
 msgstr ""
+"Varning: Datumformatet i Tid är tvetydigt. Tid ignorerades och analysen "
+"använde kalkylbladets radordning. Använd datum i ordningen år-månad-dag "
+"(YYYY-MM-DD), till exempel 2020-10-01 för 1 oktober 2020, eller lämna Tid "
+"tomt för att använda kalkylbladets radordning."
 
 msgid ""
 "Warning: The selected Time variable contains values that cannot be "
@@ -531,140 +593,181 @@ msgid ""
 "spreadsheet row order. Select a numeric variable or one containing "
 "unambiguous dates, or leave Time empty to use spreadsheet row order."
 msgstr ""
+"Varning: Den valda variabeln Tid innehåller värden som inte kan tolkas som "
+"tal eller datum. Tid ignorerades och analysen använde kalkylbladets "
+"radordning. Välj en numerisk variabel eller en variabel med entydiga datum. "
+"Du kan också lämna Tid tomt för att använda kalkylbladets radordning."
 
 msgid "Affected spreadsheet rows (first few): %s."
-msgstr ""
+msgstr "Berörda kalkylbladsrader (de första): %s."
 
 msgid "Warning: Time ignored"
-msgstr ""
+msgstr "Varning: Tid ignorerades"
 
 msgid "year-month-day (YYYY-MM-DD), for example 2020-01-10 as 10 January 2020"
-msgstr ""
+msgstr "år-månad-dag (YYYY-MM-DD), till exempel 2020-01-10 för 10 januari 2020"
 
 msgid "day-month-year (DD-MM-YYYY), for example 10-01-2020 as 10 January 2020"
-msgstr ""
+msgstr "dag-månad-år (DD-MM-YYYY), till exempel 10-01-2020 för 10 januari 2020"
 
 msgid "month-day-year (MM-DD-YYYY), for example 01-10-2020 as 10 January 2020"
-msgstr ""
+msgstr "månad-dag-år (MM-DD-YYYY), till exempel 01-10-2020 för 10 januari 2020"
 
 msgid "Time was interpreted in %s."
-msgstr ""
+msgstr "Tid tolkades som %s."
 
 msgid "Dates in Time were interpreted using these date orders: %s."
-msgstr ""
+msgstr "Datum i Tid tolkades med följande datumordningar: %s."
 
 msgid "Date interpretation"
-msgstr ""
+msgstr "Datumtolkning"
 
 msgid "Repeated time values"
-msgstr ""
+msgstr "Upprepade tidsvärden"
 
 msgid ""
 "Time contains repeated values. Spreadsheet row order is retained within tied "
 "values. Tied observations are analysed as successive steps in that order."
 msgstr ""
+"Tid innehåller upprepade värden. Kalkylbladets radordning behålls för lika "
+"värden. Observationer med lika värden analyseras som på varandra följande "
+"steg i den ordningen."
 
 msgid "Time ordering"
-msgstr ""
+msgstr "Tidsordning"
 
 msgid "Observations were sorted by Time for this analysis."
-msgstr ""
+msgstr "Observationerna sorterades efter Tid för den här analysen."
 
 msgid "The selected filter contains no observations. Adjust the filter limits."
 msgstr ""
+"Det valda filtret innehåller inga observationer. Justera filtergränserna."
 
 msgid ""
 "Filtering by Time requires a usable numeric or date variable assigned to "
 "Time. Select an appropriate Time variable, choose Row number to filter "
 "spreadsheet rows, or disable filtering."
 msgstr ""
+"Filtrering efter Tid kräver att en användbar numerisk variabel eller "
+"datumvariabel har tilldelats Tid. Välj en lämplig variabel för Tid, välj "
+"Radnummer för att filtrera kalkylbladsrader eller inaktivera filtreringen."
 
 msgid ""
 "The selected Time variable contains dates. Choose Date to filter it, or "
 "assign a numeric variable to Time."
 msgstr ""
+"Den valda variabeln Tid innehåller datum. Välj Datum för att filtrera den "
+"eller tilldela en numerisk variabel till Tid."
 
 msgid ""
 "Assign a date variable to Time, or choose Time index to filter the selected "
 "numeric variable."
 msgstr ""
+"Tilldela en datumvariabel till Tid eller välj Tidsindex för att filtrera den "
+"valda numeriska variabeln."
 
 msgid ""
 "Enter Start in year-month-day order (YYYY-MM-DD), for example 2020-10-01 for "
 "1 October 2020. For a specific time, use YYYY-MM-DD HH:MM:SS."
 msgstr ""
+"Ange Start i ordningen år-månad-dag (YYYY-MM-DD), till exempel 2020-10-01 "
+"för 1 oktober 2020. Ange en specifik tid med YYYY-MM-DD HH:MM:SS."
 
 msgid ""
 "Enter End in year-month-day order (YYYY-MM-DD), for example 2020-10-01 for 1 "
 "October 2020. For a specific time, use YYYY-MM-DD HH:MM:SS."
 msgstr ""
+"Ange Slut i ordningen år-månad-dag (YYYY-MM-DD), till exempel 2020-10-01 för "
+"1 oktober 2020. Ange en specifik tid med YYYY-MM-DD HH:MM:SS."
 
 msgid "Filter limits must be valid, finite values."
-msgstr ""
+msgstr "Filtergränserna måste vara giltiga, finita värden."
 
 msgid ""
 "No observations have Time values between %1$s and %2$s. The selected Time "
 "variable ranges from %3$s to %4$s. Adjust the limits, or choose Row number "
 "to filter spreadsheet rows."
 msgstr ""
+"Inga observationer har tidsvärden mellan %1$s och %2$s. Den valda variabeln "
+"Tid har värden från %3$s till %4$s. Justera gränserna eller välj Radnummer "
+"för att filtrera kalkylbladsrader."
 
 msgid ""
 "No observations have dates within the selected range. The selected Time "
 "variable ranges from %1$s to %2$s (UTC). Adjust the date limits, or choose "
 "Row number to filter spreadsheet rows."
 msgstr ""
+"Inga observationer har datum inom det valda intervallet. Den valda variabeln "
+"Tid har värden från %1$s till %2$s (UTC). Justera datumgränserna eller välj "
+"Radnummer för att filtrera kalkylbladsrader."
 
 msgid "Warning: Filtering"
-msgstr ""
+msgstr "Varning: Filtrering"
 
 msgid ""
 "Warning: The selected spreadsheet rows skip observations within Time order. "
 "The selected observations are analysed as successive steps. Use a Time or "
 "date filter to select a continuous block in Time order."
 msgstr ""
+"Varning: De valda kalkylbladsraderna hoppar över observationer i "
+"tidsordningen. De valda observationerna analyseras som på varandra följande "
+"steg. Använd ett tids- eller datumfilter för att välja ett sammanhängande "
+"block i tidsordning."
 
 msgid ""
 "The series contains infinite values. Resolve these values before calculating "
 "this output."
 msgstr ""
+"Serien innehåller oändliga värden. Åtgärda dessa värden innan du beräknar "
+"det här resultatet."
 
 msgid "The selected series contains no observed values."
-msgstr ""
+msgstr "Den valda serien innehåller inga observerade värden."
 
 msgid ""
 "The selected observations contain fewer than two values. Select a range with "
 "more observed values."
 msgstr ""
+"De valda observationerna innehåller färre än två värden. Välj ett intervall "
+"med fler observerade värden."
 
 msgid ""
 "The selected observations contain no variation. This calculation requires "
 "varying observations."
 msgstr ""
+"De valda observationerna saknar variation. Den här beräkningen kräver "
+"varierande observationer."
 
 msgid ""
 "Missing observations were omitted for this calculation (%1$s of %2$s "
 "observations retained), so the remaining observations are treated as "
 "consecutive time steps and any internal gaps are ignored."
 msgstr ""
+"Saknade observationer uteslöts ur den här beräkningen (%1$s av %2$s "
+"observationer behölls). De återstående observationerna behandlas därför som "
+"på varandra följande tidssteg och eventuella interna luckor ignoreras."
 
 msgid ""
 "This calculation uses %1$s of %2$s observation steps: steps %3$s to %4$s in "
 "analysis order. The data and saved values are unchanged."
 msgstr ""
+"Den här beräkningen använder %1$s av %2$s observationssteg: steg %3$s till "
+"%4$s i analysordning. Data och sparade värden är oförändrade."
 
 msgid "%2$s has more than %1$s distinct values and is omitted."
 msgid_plural ""
 "The following variables have more than %1$s distinct values and are omitted: "
 "%2$s."
-msgstr[0] ""
+msgstr[0] "%2$s har fler än %1$s distinkta värden och utesluts."
 msgstr[1] ""
+"Följande variabler har fler än %1$s distinkta värden och utesluts: %2$s."
 
 msgid "The decimal point is %s digit to the right of the |"
 msgid_plural "The decimal point is %s digits to the right of the |"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Decimaltecknet ligger %s siffra till höger om |"
+msgstr[1] "Decimaltecknet ligger %s siffror till höger om |"
 
 msgid "The decimal point is %s digit to the left of the |"
 msgid_plural "The decimal point is %s digits to the left of the |"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Decimaltecknet ligger %s siffra till vänster om |"
+msgstr[1] "Decimaltecknet ligger %s siffror till vänster om |"
