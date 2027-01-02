@@ -233,15 +233,66 @@ addDecodedLabels <- function(p) {
 
 #HELPER FUNCTION: jitter position ----
 
-.create_point_layer_func <- function(tab, shapeVar = NULL) {
+# Position of the individual data points.
+# tidyplots only jitters when dodging (dodge 0 gives position_identity, so the
+# jitter fields were silently ignored) and its jitter height is in data units,
+# so a fixed default moved every point away from its observed value
+# (jasp-stats/jasp-issues#4760). Here:
+# - a continuous (numeric) x is never dodged nor jittered horizontally: the
+#   points are drawn at their observed x (dodging needs discrete x positions);
+# - without dodge, the jitter fields still apply (position_jitter);
+# - jitter height is only applied when set, it defaults to 0.
+# The seed keeps the points, the RM lines and the labels on the same positions.
+.plotBuilderPointPosition <- function(tab, xIsContinuous = FALSE) {
+  numOr0 <- function(v) if (is.numeric(v) && length(v) == 1 && !is.na(v)) v else 0
+
+  dodgeWidth   <- if (xIsContinuous) 0 else numOr0(tab[["pointDodgePlotBuilder"]])
+  jitterWidth  <- if (xIsContinuous) 0 else numOr0(tab[["jitterwPlotBuilder"]])
+  jitterHeight <- numOr0(tab[["jitterhPlotBuilder"]])
+  jitters      <- jitterWidth > 0 || jitterHeight > 0
+
+  if (dodgeWidth > 0) {
+    if (jitters)
+      ggplot2::position_jitterdodge(jitter.width = jitterWidth, jitter.height = jitterHeight,
+                                    dodge.width = dodgeWidth, seed = 42)
+    else
+      ggplot2::position_dodge(width = dodgeWidth, preserve = "total")
+  } else if (jitters) {
+    ggplot2::position_jitter(width = jitterWidth, height = jitterHeight, seed = 42)
+  } else {
+    ggplot2::position_identity()
+  }
+}
+
+# Adds the data points with tidyplots (shape, size, white border...) and then
+# replaces the position tidyplots computed by .plotBuilderPointPosition().
+.plotBuilderAddDataPoints <- function(p, argList, position) {
+  oldLayers <- p$layers
+  argList$dodge_width <- 0 # position_identity in tidyplots, replaced below
+
+  gp <- do.call(tidyplots::add_data_points_jitter, c(list(p), argList))
+
+  for (i in seq_along(gp$layers)) {
+    layer <- gp$layers[[i]]
+    isNew <- !any(vapply(oldLayers, identical, logical(1), layer))
+    if (isNew && inherits(layer$geom, "GeomPoint"))
+      gp$layers[[i]]$position <- position
+  }
+
+  gp
+}
+
+.plotBuilderXIsContinuous <- function(data, xVar) {
+  !is.null(xVar) && length(xVar) == 1 && nzchar(xVar) && xVar %in% colnames(data) && is.numeric(data[[xVar]])
+}
+
+.create_point_layer_func <- function(tab, shapeVar = NULL, xIsContinuous = FALSE) {
 
   shapeVar <- encodeColNames(tab[["pointShapeVariable"]])
+  position <- .plotBuilderPointPosition(tab, xIsContinuous)
 
   function(p) {
     argList <- list(
-      dodge_width   = tab[["pointDodgePlotBuilder"]],
-      jitter_height = tab[["jitterhPlotBuilder"]],
-      jitter_width  = tab[["jitterwPlotBuilder"]],
       size          = tab[["pointsizePlotBuilder"]],
       alpha         = tab[["alphaPlotBuilder"]],
       white_border  = tab[["whiteBorder"]]
@@ -254,7 +305,7 @@ addDecodedLabels <- function(p) {
       argList$shape <- ifelse(tab[["emptyCircles"]], 1, 21)
     }
 
-    gp <- do.call(tidyplots::add_data_points_jitter, c(list(p), argList))
+    gp <- .plotBuilderAddDataPoints(p, argList, position)
 
     if (!is.null(shapeVar) && shapeVar %in% names(p$data)) {
       for (i in seq_along(gp$layers)) {
@@ -443,9 +494,10 @@ addDecodedLabels <- function(p) {
     #Pre-calculation for determining the positions of jittered points----
     #This is necessary so that the lines connecting the RM points can be
     #ordered. Without it, they may lose their jittered position.
+    xIsContinuous <- .plotBuilderXIsContinuous(localData, xVar)
     jittered_point_data <- NULL
     if (tab[["connectRMPlotBuilder"]] && tab[["addDataPoint"]]) {
-      point_func <- .create_point_layer_func(tab, shapeVar)
+      point_func <- .create_point_layer_func(tab, shapeVar, xIsContinuous)
       temp_plot <- point_func(tidyplot_obj)
       built_temp <- if (ggplot2::is.ggplot(temp_plot)) {
         ggplot2::ggplot_build(temp_plot)
@@ -465,9 +517,6 @@ addDecodedLabels <- function(p) {
       layer_calls$point <- function(p)
       {
         argList <- list(
-          dodge_width   = tab[["pointDodgePlotBuilder"]],
-          jitter_height = tab[["jitterhPlotBuilder"]],
-          jitter_width  = tab[["jitterwPlotBuilder"]],
           size          = tab[["pointsizePlotBuilder"]],
           alpha         = tab[["alphaPlotBuilder"]],
           shape         = ifelse(tab[["emptyCircles"]], 1, 21),
@@ -476,7 +525,7 @@ addDecodedLabels <- function(p) {
         if (tab[["blackOutlineDataPoint"]])
           argList$color <- "black"
 
-        do.call(tidyplots::add_data_points_jitter, c(list(p), argList))
+        .plotBuilderAddDataPoints(p, argList, .plotBuilderPointPosition(tab, xIsContinuous))
       }
     }
 
@@ -1426,7 +1475,7 @@ addDecodedLabels <- function(p) {
 
     jittered_point_data_lbl <- NULL
     if (hasLabelVar) {
-      tmp_plot_lbl   <- .create_point_layer_func(tab)(tidyplot_obj)
+      tmp_plot_lbl   <- .create_point_layer_func(tab, xIsContinuous = xIsContinuous)(tidyplot_obj)
       built_lbl      <- ggplot2::ggplot_build(tmp_plot_lbl[[1]])
       jittered_point_data_lbl <- built_lbl$data[[1]]
     }
