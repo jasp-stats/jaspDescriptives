@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspDescriptives 0.98.1\n"
 "POT-Creation-Date: 2026-12-19 03:17\n"
-"PO-Revision-Date: 2026-12-31 04:04+0000\n"
+"PO-Revision-Date: 2027-01-02 11:37+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/"
@@ -107,7 +107,7 @@ msgstr ""
 "längre fullständigt intervall med varierande värden."
 
 msgid "Lag"
-msgstr "Lagg"
+msgstr "Tidsförskjutning"
 
 msgid "No complete observations"
 msgstr "Inga fullständiga observationer"
@@ -146,7 +146,7 @@ msgid "Q-Q Plots"
 msgstr "Q–Q-diagram"
 
 msgid "Q-Q Plot"
-msgstr "Q–Q-diagram"
+msgstr "Q-Q-diagram"
 
 msgid "Plotting is not possible: Variable only contains NA!"
 msgstr "Det går inte att skapa diagrammet: Variabeln innehåller endast NA!"
@@ -255,7 +255,7 @@ msgid "Std. Error of Skewness"
 msgstr "Standardfel för skevhet"
 
 msgid "Kurtosis"
-msgstr "Toppighet"
+msgstr "Kurtosis"
 
 msgid "Std. Error of Kurtosis"
 msgstr "Standardfel för toppighet"
@@ -354,7 +354,7 @@ msgid "Cumulative Percent"
 msgstr "Kumulativ procent"
 
 msgid "Plotting not possible: %s"
-msgstr "Det går inte att skapa diagrammet: %s"
+msgstr "Det gick inte att rita diagrammet: %s"
 
 msgid "Plotting is not possible: No plot type selected!"
 msgstr "Det går inte att skapa diagrammet: Ingen diagramtyp har valts!"
@@ -523,7 +523,7 @@ msgid "%s%% CI for Mean Difference"
 msgstr "%s %% KI för medelvärdesskillnaden"
 
 msgid "Standard Error"
-msgstr "Standardfel"
+msgstr "Medelfel"
 
 msgid "Standard Deviation"
 msgstr "Standardavvikelse"
